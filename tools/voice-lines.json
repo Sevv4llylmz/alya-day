@@ -1,0 +1,3226 @@
+[
+ {
+  "voice": "en",
+  "text": "Great!"
+ },
+ {
+  "voice": "en",
+  "text": "Super!"
+ },
+ {
+  "voice": "en",
+  "text": "Well done!"
+ },
+ {
+  "voice": "en",
+  "text": "Yes!"
+ },
+ {
+  "voice": "en",
+  "text": "Perfect!"
+ },
+ {
+  "voice": "en",
+  "text": "Hello, Alya! Let's start your day!"
+ },
+ {
+  "voice": "tr",
+  "text": "Merhaba Alya! Hadi gününe başlayalım!"
+ },
+ {
+  "voice": "en",
+  "text": "Choose a place on the map."
+ },
+ {
+  "voice": "tr",
+  "text": "Haritadan bir yer seç."
+ },
+ {
+  "voice": "en",
+  "text": "You did it! You won a star!"
+ },
+ {
+  "voice": "tr",
+  "text": "Başardın! Bir yıldız kazandın!"
+ },
+ {
+  "voice": "en",
+  "text": "Bravo! You are the Gym Star!"
+ },
+ {
+  "voice": "tr",
+  "text": "Bravo! Jimnastik yıldızı sensin!"
+ },
+ {
+  "voice": "en",
+  "text": "Try again!"
+ },
+ {
+  "voice": "tr",
+  "text": "Tekrar dene!"
+ },
+ {
+  "voice": "en",
+  "text": "Listen. Pop the letters in the right order!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kelimeyi dinle. Harf balonlarını doğru sırayla patlat!"
+ },
+ {
+  "voice": "en",
+  "text": "Open two curtains. Find the pairs!"
+ },
+ {
+  "voice": "tr",
+  "text": "İki perde aç. Resimle kelimeyi eşleştir!"
+ },
+ {
+  "voice": "en",
+  "text": "Make the sentence. Fill the train!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kelimeleri vagonlara koy ve cümleyi kur. Doğru olursa tren hareket eder!"
+ },
+ {
+  "voice": "en",
+  "text": "Listen and write the word."
+ },
+ {
+  "voice": "tr",
+  "text": "Kelimeyi dinle ve kutulara yaz. Sonra Check düğmesine bas ve doğrusuyla karşılaştır."
+ },
+ {
+  "voice": "en",
+  "text": "Listen and write the missing word."
+ },
+ {
+  "voice": "tr",
+  "text": "Cümleyi dinle. Eksik kelimeyi kutulara yaz, sonra Check düğmesine bas."
+ },
+ {
+  "voice": "en",
+  "text": "banana"
+ },
+ {
+  "voice": "slow",
+  "text": "banana"
+ },
+ {
+  "voice": "tr",
+  "text": "muz"
+ },
+ {
+  "voice": "en",
+  "text": "cake"
+ },
+ {
+  "voice": "slow",
+  "text": "cake"
+ },
+ {
+  "voice": "tr",
+  "text": "pasta, kek"
+ },
+ {
+  "voice": "en",
+  "text": "cheese sandwich"
+ },
+ {
+  "voice": "slow",
+  "text": "cheese sandwich"
+ },
+ {
+  "voice": "tr",
+  "text": "peynirli sandviç"
+ },
+ {
+  "voice": "en",
+  "text": "apple"
+ },
+ {
+  "voice": "slow",
+  "text": "apple"
+ },
+ {
+  "voice": "tr",
+  "text": "elma"
+ },
+ {
+  "voice": "en",
+  "text": "pizza"
+ },
+ {
+  "voice": "slow",
+  "text": "pizza"
+ },
+ {
+  "voice": "tr",
+  "text": "pizza"
+ },
+ {
+  "voice": "en",
+  "text": "sausage"
+ },
+ {
+  "voice": "slow",
+  "text": "sausage"
+ },
+ {
+  "voice": "tr",
+  "text": "sosis"
+ },
+ {
+  "voice": "en",
+  "text": "chicken"
+ },
+ {
+  "voice": "slow",
+  "text": "chicken"
+ },
+ {
+  "voice": "tr",
+  "text": "tavuk"
+ },
+ {
+  "voice": "en",
+  "text": "steak"
+ },
+ {
+  "voice": "slow",
+  "text": "steak"
+ },
+ {
+  "voice": "tr",
+  "text": "biftek"
+ },
+ {
+  "voice": "en",
+  "text": "peas"
+ },
+ {
+  "voice": "slow",
+  "text": "peas"
+ },
+ {
+  "voice": "tr",
+  "text": "bezelye"
+ },
+ {
+  "voice": "en",
+  "text": "carrots"
+ },
+ {
+  "voice": "slow",
+  "text": "carrots"
+ },
+ {
+  "voice": "tr",
+  "text": "havuç"
+ },
+ {
+  "voice": "en",
+  "text": "milk"
+ },
+ {
+  "voice": "slow",
+  "text": "milk"
+ },
+ {
+  "voice": "tr",
+  "text": "süt"
+ },
+ {
+  "voice": "en",
+  "text": "orange juice"
+ },
+ {
+  "voice": "slow",
+  "text": "orange juice"
+ },
+ {
+  "voice": "tr",
+  "text": "portakal suyu"
+ },
+ {
+  "voice": "en",
+  "text": "cheese"
+ },
+ {
+  "voice": "slow",
+  "text": "cheese"
+ },
+ {
+  "voice": "tr",
+  "text": "peynir"
+ },
+ {
+  "voice": "alya",
+  "text": "I've got a cheese sandwich and an apple."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir peynirli sandviçim ve bir elmam var."
+ },
+ {
+  "voice": "alya",
+  "text": "I haven't got a banana."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir muzum yok."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got a cheese sandwich and a banana."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir peynirli sandviçim ve bir muzum var."
+ },
+ {
+  "voice": "alya",
+  "text": "I haven't got an apple."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir elmam yok."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got pizza and a banana."
+ },
+ {
+  "voice": "tr",
+  "text": "Pizzam ve bir muzum var."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got pizza and an apple."
+ },
+ {
+  "voice": "tr",
+  "text": "Pizzam ve bir elmam var."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got chicken and carrots."
+ },
+ {
+  "voice": "tr",
+  "text": "Tavuğum ve havucum var."
+ },
+ {
+  "voice": "alya",
+  "text": "I haven't got a cake."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir pastam yok."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got a sausage and peas."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir sosisim ve bezelyem var."
+ },
+ {
+  "voice": "alya",
+  "text": "I haven't got pizza."
+ },
+ {
+  "voice": "tr",
+  "text": "Pizzam yok."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got a steak and carrots."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir bifteğim ve havucum var."
+ },
+ {
+  "voice": "alya",
+  "text": "I haven't got chicken."
+ },
+ {
+  "voice": "tr",
+  "text": "Tavuğum yok."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got a cake and an apple."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir pastam ve bir elmam var."
+ },
+ {
+  "voice": "alya",
+  "text": "I haven't got a sausage."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir sosisim yok."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got a sandwich and an apple."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir sandviçim ve bir elmam var."
+ },
+ {
+  "voice": "tr",
+  "text": "Muzum yok."
+ },
+ {
+  "voice": "en",
+  "text": "I've got means: I have it."
+ },
+ {
+  "voice": "tr",
+  "text": "I’ve got: bende var, sahibim demek."
+ },
+ {
+  "voice": "en",
+  "text": "I haven't got means: I don't have it."
+ },
+ {
+  "voice": "tr",
+  "text": "I haven’t got: bende yok demek."
+ },
+ {
+  "voice": "en",
+  "text": "I have a sandwich."
+ },
+ {
+  "voice": "tr",
+  "text": "Benim bir sandviçim var."
+ },
+ {
+  "voice": "en",
+  "text": "Mia has an apple."
+ },
+ {
+  "voice": "tr",
+  "text": "Mia’nın bir elması var."
+ },
+ {
+  "voice": "en",
+  "text": "Leo has a sandwich."
+ },
+ {
+  "voice": "tr",
+  "text": "Leo’nun bir sandviçi var."
+ },
+ {
+  "voice": "en",
+  "text": "She has a banana."
+ },
+ {
+  "voice": "tr",
+  "text": "Onun bir muzu var."
+ },
+ {
+  "voice": "en",
+  "text": "He has pizza."
+ },
+ {
+  "voice": "tr",
+  "text": "Onun pizzası var."
+ },
+ {
+  "voice": "en",
+  "text": "The cat has a ball."
+ },
+ {
+  "voice": "tr",
+  "text": "Kedinin bir topu var."
+ },
+ {
+  "voice": "en",
+  "text": "We have lunch."
+ },
+ {
+  "voice": "tr",
+  "text": "Biz öğle yemeği yiyoruz."
+ },
+ {
+  "voice": "en",
+  "text": "They have a ball."
+ },
+ {
+  "voice": "tr",
+  "text": "Onların bir topu var."
+ },
+ {
+  "voice": "en",
+  "text": "You have pink glasses."
+ },
+ {
+  "voice": "tr",
+  "text": "Senin pembe gözlüğün var."
+ },
+ {
+  "voice": "en",
+  "text": "I, you, we, they have. He, she, it has."
+ },
+ {
+  "voice": "tr",
+  "text": "I, you, we, they ile have. He, she, it ile has. Tıpkı is gibi: he is, he has!"
+ },
+ {
+  "voice": "en",
+  "text": "Lunchtime! Look and listen. Tap the card."
+ },
+ {
+  "voice": "tr",
+  "text": "Öğle yemeği zamanı! Yemeklere bak ve dinle. Karta dokunursan Türkçesi çıkar."
+ },
+ {
+  "voice": "en",
+  "text": "Open two curtains. Find the food and its name!"
+ },
+ {
+  "voice": "tr",
+  "text": "İki perde aç. Yemeği ve adını eşleştir!"
+ },
+ {
+  "voice": "en",
+  "text": "Move the tray. Catch the right food!"
+ },
+ {
+  "voice": "tr",
+  "text": "Tepsiyi kaydır. Sadece söylenen yemeği yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Look at the tray. I've got … I haven't got …"
+ },
+ {
+  "voice": "tr",
+  "text": "Tepsiye bak. I’ve got: bende var. I haven’t got: bende yok."
+ },
+ {
+  "voice": "en",
+  "text": "I have, she has. Look and choose!"
+ },
+ {
+  "voice": "tr",
+  "text": "Have mi has mı? He, she, it ile has. Diğerleri ile have."
+ },
+ {
+  "voice": "en",
+  "text": "Look at the friends. Have or has?"
+ },
+ {
+  "voice": "tr",
+  "text": "Arkadaşlara bak. Kimde ne var? Have ve has nerede kullanılıyor?"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the bananas!"
+ },
+ {
+  "voice": "tr",
+  "text": "Muz yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the cakes!"
+ },
+ {
+  "voice": "tr",
+  "text": "Pasta, kek yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the sandwiches!"
+ },
+ {
+  "voice": "tr",
+  "text": "Peynirli sandviç yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the apples!"
+ },
+ {
+  "voice": "tr",
+  "text": "Elma yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the pizzas!"
+ },
+ {
+  "voice": "tr",
+  "text": "Pizza yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the sausages!"
+ },
+ {
+  "voice": "tr",
+  "text": "Sosis yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the chickens!"
+ },
+ {
+  "voice": "tr",
+  "text": "Tavuk yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the steaks!"
+ },
+ {
+  "voice": "tr",
+  "text": "Biftek yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the peas!"
+ },
+ {
+  "voice": "tr",
+  "text": "Bezelye yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the carrots!"
+ },
+ {
+  "voice": "tr",
+  "text": "Havuç yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Have we got any milk?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hiç sütümüz var mı?"
+ },
+ {
+  "voice": "en",
+  "text": "Have we got any orange juice?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hiç portakal suyumuz var mı?"
+ },
+ {
+  "voice": "en",
+  "text": "Have we got any cheese?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hiç peynirimiz var mı?"
+ },
+ {
+  "voice": "en",
+  "text": "Have we got any cake?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hiç pastamız var mı?"
+ },
+ {
+  "voice": "en",
+  "text": "Have we got any carrots?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hiç havucumuz var mı?"
+ },
+ {
+  "voice": "en",
+  "text": "Have we got any apples?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hiç elmamız var mı?"
+ },
+ {
+  "voice": "en",
+  "text": "Have we got any bananas?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hiç muzumuz var mı?"
+ },
+ {
+  "voice": "en",
+  "text": "Have we got any pizza?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hiç pizzamız var mı?"
+ },
+ {
+  "voice": "en",
+  "text": "Have we got any chicken?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hiç tavuğumuz var mı?"
+ },
+ {
+  "voice": "en",
+  "text": "Have we got any peas?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hiç bezelyemiz var mı?"
+ },
+ {
+  "voice": "en",
+  "text": "Have we got any sausages?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hiç sosisimiz var mı?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, we have."
+ },
+ {
+  "voice": "tr",
+  "text": "Evet, var."
+ },
+ {
+  "voice": "alya",
+  "text": "No, we haven't."
+ },
+ {
+  "voice": "tr",
+  "text": "Hayır, yok."
+ },
+ {
+  "voice": "alya",
+  "text": "Pizza, please."
+ },
+ {
+  "voice": "tr",
+  "text": "Pizza lütfen."
+ },
+ {
+  "voice": "en",
+  "text": "Sorry, we haven't got pizza."
+ },
+ {
+  "voice": "tr",
+  "text": "Üzgünüm, pizzamız yok."
+ },
+ {
+  "voice": "alya",
+  "text": "OK. Sausages and peas, please."
+ },
+ {
+  "voice": "tr",
+  "text": "Tamam. Sosis ve bezelye lütfen."
+ },
+ {
+  "voice": "en",
+  "text": "Here you are."
+ },
+ {
+  "voice": "tr",
+  "text": "Buyurun."
+ },
+ {
+  "voice": "alya",
+  "text": "Thank you."
+ },
+ {
+  "voice": "tr",
+  "text": "Teşekkür ederim."
+ },
+ {
+  "voice": "en",
+  "text": "Look! A new pizza!"
+ },
+ {
+  "voice": "tr",
+  "text": "Bakın! Yeni bir pizza!"
+ },
+ {
+  "voice": "alya",
+  "text": "What have you got?"
+ },
+ {
+  "voice": "tr",
+  "text": "Sende ne var?"
+ },
+ {
+  "voice": "alya",
+  "text": "I've got sausages and peas. And milk!"
+ },
+ {
+  "voice": "tr",
+  "text": "Bende sosis ve bezelye var. Bir de süt!"
+ },
+ {
+  "voice": "en",
+  "text": "The cook gives you the plate. What do you say?"
+ },
+ {
+  "voice": "tr",
+  "text": "Aşçı sana tabağı veriyor. Ne dersin?"
+ },
+ {
+  "voice": "en",
+  "text": "You want pizza. What do you say?"
+ },
+ {
+  "voice": "tr",
+  "text": "Pizza istiyorsun. Ne dersin?"
+ },
+ {
+  "voice": "en",
+  "text": "There's no pizza. What does the cook say?"
+ },
+ {
+  "voice": "tr",
+  "text": "Pizza kalmamış. Aşçı ne der?"
+ },
+ {
+  "voice": "en",
+  "text": "Ask Leo about his lunch."
+ },
+ {
+  "voice": "tr",
+  "text": "Leo’ya öğle yemeğini sor."
+ },
+ {
+  "voice": "en",
+  "text": "Ask: is there cheese in the kitchen?"
+ },
+ {
+  "voice": "tr",
+  "text": "Sor: mutfakta peynir var mı?"
+ },
+ {
+  "voice": "alya",
+  "text": "Here you are."
+ },
+ {
+  "voice": "alya",
+  "text": "Sorry, we haven't got pizza."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got pizza."
+ },
+ {
+  "voice": "alya",
+  "text": "Where is it?"
+ },
+ {
+  "voice": "alya",
+  "text": "How old are you?"
+ },
+ {
+  "voice": "alya",
+  "text": "Have we got any cheese?"
+ },
+ {
+  "voice": "alya",
+  "text": "I've got cheese."
+ },
+ {
+  "voice": "alya",
+  "text": "Whose cheese is it?"
+ },
+ {
+  "voice": "en",
+  "text": "Yes, we have."
+ },
+ {
+  "voice": "en",
+  "text": "No, we haven't."
+ },
+ {
+  "voice": "en",
+  "text": "What have you got?"
+ },
+ {
+  "voice": "en",
+  "text": "have"
+ },
+ {
+  "voice": "slow",
+  "text": "have"
+ },
+ {
+  "voice": "en",
+  "text": "are"
+ },
+ {
+  "voice": "slow",
+  "text": "are"
+ },
+ {
+  "voice": "en",
+  "text": "Sorry, we haven’t got pizza."
+ },
+ {
+  "voice": "en",
+  "text": "Thank you."
+ },
+ {
+  "voice": "en",
+  "text": "you"
+ },
+ {
+  "voice": "slow",
+  "text": "you"
+ },
+ {
+  "voice": "en",
+  "text": "Open the fridge. Have we got any…?"
+ },
+ {
+  "voice": "tr",
+  "text": "Buzdolabına bak. Have we got any…? = Hiç … var mı?"
+ },
+ {
+  "voice": "en",
+  "text": "Look in the fridge. Yes, we have, or no, we haven’t?"
+ },
+ {
+  "voice": "tr",
+  "text": "Buzdolabına bak. Varsa Yes, we have. Yoksa No, we haven’t."
+ },
+ {
+  "voice": "en",
+  "text": "Pizza time! Listen to the story."
+ },
+ {
+  "voice": "tr",
+  "text": "Pizza zamanı! Hikâyeyi dinle. Karta dokunursan Türkçesi çıkar."
+ },
+ {
+  "voice": "en",
+  "text": "What do you say?"
+ },
+ {
+  "voice": "tr",
+  "text": "Ne dersin? Doğru cümleyi seç."
+ },
+ {
+  "voice": "en",
+  "text": "Sit down, please."
+ },
+ {
+  "voice": "tr",
+  "text": "Otur lütfen."
+ },
+ {
+  "voice": "en",
+  "text": "Stand up, please."
+ },
+ {
+  "voice": "tr",
+  "text": "Ayağa kalk lütfen."
+ },
+ {
+  "voice": "en",
+  "text": "Be quiet, please."
+ },
+ {
+  "voice": "tr",
+  "text": "Sessiz ol lütfen."
+ },
+ {
+  "voice": "en",
+  "text": "Open your book."
+ },
+ {
+  "voice": "tr",
+  "text": "Kitabını aç."
+ },
+ {
+  "voice": "en",
+  "text": "Write your name."
+ },
+ {
+  "voice": "tr",
+  "text": "Adını yaz."
+ },
+ {
+  "voice": "en",
+  "text": "Hands up!"
+ },
+ {
+  "voice": "tr",
+  "text": "Eller yukarı! Parmak kaldır!"
+ },
+ {
+  "voice": "en",
+  "text": "Look at the board."
+ },
+ {
+  "voice": "tr",
+  "text": "Tahtaya bak."
+ },
+ {
+  "voice": "en",
+  "text": "Tidy up, please."
+ },
+ {
+  "voice": "tr",
+  "text": "Topla lütfen."
+ },
+ {
+  "voice": "en",
+  "text": "Listen!"
+ },
+ {
+  "voice": "tr",
+  "text": "Dinle!"
+ },
+ {
+  "voice": "en",
+  "text": "Listen and say."
+ },
+ {
+  "voice": "tr",
+  "text": "Dinle ve söyle."
+ },
+ {
+  "voice": "en",
+  "text": "Read and draw lines."
+ },
+ {
+  "voice": "tr",
+  "text": "Oku ve çizgilerle eşleştir."
+ },
+ {
+  "voice": "en",
+  "text": "Tick or cross."
+ },
+ {
+  "voice": "tr",
+  "text": "Doğruysa tik, yanlışsa çarpı koy."
+ },
+ {
+  "voice": "en",
+  "text": "Ask and answer."
+ },
+ {
+  "voice": "tr",
+  "text": "Sor ve cevap ver."
+ },
+ {
+  "voice": "en",
+  "text": "Find a friend."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir arkadaş bul."
+ },
+ {
+  "voice": "en",
+  "text": "Listen and sing."
+ },
+ {
+  "voice": "tr",
+  "text": "Dinle ve şarkı söyle."
+ },
+ {
+  "voice": "en",
+  "text": "Maths"
+ },
+ {
+  "voice": "slow",
+  "text": "Maths"
+ },
+ {
+  "voice": "tr",
+  "text": "matematik"
+ },
+ {
+  "voice": "en",
+  "text": "English"
+ },
+ {
+  "voice": "slow",
+  "text": "English"
+ },
+ {
+  "voice": "tr",
+  "text": "İngilizce"
+ },
+ {
+  "voice": "en",
+  "text": "Turkish"
+ },
+ {
+  "voice": "slow",
+  "text": "Turkish"
+ },
+ {
+  "voice": "tr",
+  "text": "Türkçe"
+ },
+ {
+  "voice": "en",
+  "text": "Life Studies"
+ },
+ {
+  "voice": "slow",
+  "text": "Life Studies"
+ },
+ {
+  "voice": "tr",
+  "text": "hayat bilgisi"
+ },
+ {
+  "voice": "en",
+  "text": "Monday"
+ },
+ {
+  "voice": "slow",
+  "text": "Monday"
+ },
+ {
+  "voice": "tr",
+  "text": "pazartesi"
+ },
+ {
+  "voice": "en",
+  "text": "Tuesday"
+ },
+ {
+  "voice": "slow",
+  "text": "Tuesday"
+ },
+ {
+  "voice": "tr",
+  "text": "salı"
+ },
+ {
+  "voice": "en",
+  "text": "Wednesday"
+ },
+ {
+  "voice": "slow",
+  "text": "Wednesday"
+ },
+ {
+  "voice": "tr",
+  "text": "çarşamba"
+ },
+ {
+  "voice": "en",
+  "text": "Thursday"
+ },
+ {
+  "voice": "slow",
+  "text": "Thursday"
+ },
+ {
+  "voice": "tr",
+  "text": "perşembe"
+ },
+ {
+  "voice": "en",
+  "text": "Friday"
+ },
+ {
+  "voice": "slow",
+  "text": "Friday"
+ },
+ {
+  "voice": "tr",
+  "text": "cuma"
+ },
+ {
+  "voice": "en",
+  "text": "What's the next lesson?"
+ },
+ {
+  "voice": "tr",
+  "text": "Sıradaki ders ne?"
+ },
+ {
+  "voice": "alya",
+  "text": "It's Maths."
+ },
+ {
+  "voice": "tr",
+  "text": "Matematik."
+ },
+ {
+  "voice": "alya",
+  "text": "It's English."
+ },
+ {
+  "voice": "tr",
+  "text": "İngilizce."
+ },
+ {
+  "voice": "alya",
+  "text": "It's Turkish."
+ },
+ {
+  "voice": "tr",
+  "text": "Türkçe."
+ },
+ {
+  "voice": "alya",
+  "text": "It's Life Studies."
+ },
+ {
+  "voice": "tr",
+  "text": "Hayat bilgisi."
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite lesson is Maths."
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğim ders matematik."
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite lesson is English."
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğim ders İngilizce."
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite lesson is Turkish."
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğim ders Türkçe."
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite lesson is Life Studies."
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğim ders hayat bilgisi."
+ },
+ {
+  "voice": "en",
+  "text": "What day is it today?"
+ },
+ {
+  "voice": "tr",
+  "text": "Bugün günlerden ne?"
+ },
+ {
+  "voice": "alya",
+  "text": "Today is Monday."
+ },
+ {
+  "voice": "tr",
+  "text": "Bugün pazartesi."
+ },
+ {
+  "voice": "alya",
+  "text": "Today is Tuesday."
+ },
+ {
+  "voice": "tr",
+  "text": "Bugün salı."
+ },
+ {
+  "voice": "alya",
+  "text": "Today is Wednesday."
+ },
+ {
+  "voice": "tr",
+  "text": "Bugün çarşamba."
+ },
+ {
+  "voice": "alya",
+  "text": "Today is Thursday."
+ },
+ {
+  "voice": "tr",
+  "text": "Bugün perşembe."
+ },
+ {
+  "voice": "alya",
+  "text": "Today is Friday."
+ },
+ {
+  "voice": "tr",
+  "text": "Bugün cuma."
+ },
+ {
+  "voice": "en",
+  "text": "Are you ill?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hasta mısın?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I am."
+ },
+ {
+  "voice": "tr",
+  "text": "Evet, hastayım."
+ },
+ {
+  "voice": "alya",
+  "text": "No, I'm not."
+ },
+ {
+  "voice": "tr",
+  "text": "Hayır, değilim."
+ },
+ {
+  "voice": "en",
+  "text": "Are you better now?"
+ },
+ {
+  "voice": "tr",
+  "text": "İyileştin mi?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I am. Thank you!"
+ },
+ {
+  "voice": "tr",
+  "text": "Evet, iyileştim. Teşekkürler!"
+ },
+ {
+  "voice": "tr",
+  "text": "Hayır, iyileşmedim."
+ },
+ {
+  "voice": "en",
+  "text": "Are you OK?"
+ },
+ {
+  "voice": "tr",
+  "text": "İyi misin?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I'm OK."
+ },
+ {
+  "voice": "tr",
+  "text": "Evet, iyiyim."
+ },
+ {
+  "voice": "tr",
+  "text": "Hayır, iyi değilim."
+ },
+ {
+  "voice": "alya",
+  "text": "Let's play a game!"
+ },
+ {
+  "voice": "tr",
+  "text": "Hadi oyun oynayalım!"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, OK!"
+ },
+ {
+  "voice": "tr",
+  "text": "Evet, tamam!"
+ },
+ {
+  "voice": "alya",
+  "text": "No, thank you."
+ },
+ {
+  "voice": "tr",
+  "text": "Hayır, teşekkürler."
+ },
+ {
+  "voice": "en",
+  "text": "Teacher says! Look and listen."
+ },
+ {
+  "voice": "tr",
+  "text": "Öğretmen ne diyor? Bak ve dinle. Bunları okulda çok duyacaksın."
+ },
+ {
+  "voice": "en",
+  "text": "Listen. What does Alya do?"
+ },
+ {
+  "voice": "tr",
+  "text": "Dinle. Alya ne yapmalı? Doğru resmi bul."
+ },
+ {
+  "voice": "en",
+  "text": "Read the book: what do you do?"
+ },
+ {
+  "voice": "tr",
+  "text": "Kitaptaki yönergeler. Ne yapacağını anla."
+ },
+ {
+  "voice": "en",
+  "text": "Lessons and days. Tap the cards."
+ },
+ {
+  "voice": "tr",
+  "text": "Dersler ve günler. Kartlara dokun. Tuesday ve Thursday’e dikkat!"
+ },
+ {
+  "voice": "en",
+  "text": "Look at the timetable. What's the next lesson?"
+ },
+ {
+  "voice": "tr",
+  "text": "Ders programına bak. Sıradaki ders hangisi?"
+ },
+ {
+  "voice": "en",
+  "text": "Your friends ask you. Look and answer!"
+ },
+ {
+  "voice": "tr",
+  "text": "Arkadaşların sana soruyor. Resme bak ve cevap ver!"
+ },
+ {
+  "voice": "en",
+  "text": "Who"
+ },
+ {
+  "voice": "slow",
+  "text": "Who"
+ },
+ {
+  "voice": "tr",
+  "text": "kim"
+ },
+ {
+  "voice": "tr",
+  "text": "Who kişiyi sorar. Cevap bir isimdir."
+ },
+ {
+  "voice": "en",
+  "text": "Who is she?"
+ },
+ {
+  "voice": "tr",
+  "text": "O kim?"
+ },
+ {
+  "voice": "alya",
+  "text": "She is Mia."
+ },
+ {
+  "voice": "tr",
+  "text": "O Mia."
+ },
+ {
+  "voice": "en",
+  "text": "Whose"
+ },
+ {
+  "voice": "slow",
+  "text": "Whose"
+ },
+ {
+  "voice": "tr",
+  "text": "kimin"
+ },
+ {
+  "voice": "tr",
+  "text": "Whose, who’ya s eklenmiş gibi: kimin? Cevap: mine, yours, Leo’s."
+ },
+ {
+  "voice": "en",
+  "text": "Whose bag is it?"
+ },
+ {
+  "voice": "tr",
+  "text": "Bu çanta kimin?"
+ },
+ {
+  "voice": "alya",
+  "text": "It's mine."
+ },
+ {
+  "voice": "tr",
+  "text": "Benim."
+ },
+ {
+  "voice": "en",
+  "text": "Where"
+ },
+ {
+  "voice": "slow",
+  "text": "Where"
+ },
+ {
+  "voice": "tr",
+  "text": "nerede"
+ },
+ {
+  "voice": "tr",
+  "text": "Where, here ve there: üçünde de ere var, üçü de yer!"
+ },
+ {
+  "voice": "en",
+  "text": "Where is the cat?"
+ },
+ {
+  "voice": "tr",
+  "text": "Kedi nerede?"
+ },
+ {
+  "voice": "alya",
+  "text": "It's under the table."
+ },
+ {
+  "voice": "tr",
+  "text": "Masanın altında."
+ },
+ {
+  "voice": "en",
+  "text": "When"
+ },
+ {
+  "voice": "slow",
+  "text": "When"
+ },
+ {
+  "voice": "tr",
+  "text": "ne zaman"
+ },
+ {
+  "voice": "tr",
+  "text": "When zamanı sorar: sabah mı, akşam mı?"
+ },
+ {
+  "voice": "en",
+  "text": "When do you play tennis?"
+ },
+ {
+  "voice": "tr",
+  "text": "Ne zaman tenis oynarsın?"
+ },
+ {
+  "voice": "alya",
+  "text": "In the evening."
+ },
+ {
+  "voice": "tr",
+  "text": "Akşam."
+ },
+ {
+  "voice": "en",
+  "text": "What"
+ },
+ {
+  "voice": "slow",
+  "text": "What"
+ },
+ {
+  "voice": "tr",
+  "text": "ne"
+ },
+ {
+  "voice": "tr",
+  "text": "What bir şeyi sorar. Kutunun içinde ne var?"
+ },
+ {
+  "voice": "en",
+  "text": "What's this?"
+ },
+ {
+  "voice": "tr",
+  "text": "Bu ne?"
+ },
+ {
+  "voice": "alya",
+  "text": "It's a cake."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir pasta."
+ },
+ {
+  "voice": "en",
+  "text": "Which"
+ },
+ {
+  "voice": "slow",
+  "text": "Which"
+ },
+ {
+  "voice": "tr",
+  "text": "hangisi"
+ },
+ {
+  "voice": "tr",
+  "text": "Which seçtirir: bu mu, şu mu?"
+ },
+ {
+  "voice": "en",
+  "text": "Which one do you want?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hangisini istiyorsun?"
+ },
+ {
+  "voice": "alya",
+  "text": "The pink one."
+ },
+ {
+  "voice": "tr",
+  "text": "Pembe olanı."
+ },
+ {
+  "voice": "en",
+  "text": "How many"
+ },
+ {
+  "voice": "slow",
+  "text": "How many"
+ },
+ {
+  "voice": "tr",
+  "text": "kaç tane"
+ },
+ {
+  "voice": "tr",
+  "text": "How many sayı sorar: kaç tane?"
+ },
+ {
+  "voice": "en",
+  "text": "How many apples?"
+ },
+ {
+  "voice": "tr",
+  "text": "Kaç tane elma?"
+ },
+ {
+  "voice": "alya",
+  "text": "Three apples."
+ },
+ {
+  "voice": "tr",
+  "text": "Üç elma."
+ },
+ {
+  "voice": "en",
+  "text": "How old"
+ },
+ {
+  "voice": "slow",
+  "text": "How old"
+ },
+ {
+  "voice": "tr",
+  "text": "kaç yaşında"
+ },
+ {
+  "voice": "tr",
+  "text": "How old yaşı sorar."
+ },
+ {
+  "voice": "en",
+  "text": "How old are you?"
+ },
+ {
+  "voice": "tr",
+  "text": "Kaç yaşındasın?"
+ },
+ {
+  "voice": "alya",
+  "text": "I'm seven."
+ },
+ {
+  "voice": "tr",
+  "text": "Yedi yaşındayım."
+ },
+ {
+  "voice": "en",
+  "text": "How are you"
+ },
+ {
+  "voice": "slow",
+  "text": "How are you"
+ },
+ {
+  "voice": "tr",
+  "text": "nasılsın"
+ },
+ {
+  "voice": "tr",
+  "text": "How are you duyguyu sorar: iyi misin, mutlu musun?"
+ },
+ {
+  "voice": "en",
+  "text": "How are you?"
+ },
+ {
+  "voice": "tr",
+  "text": "Nasılsın?"
+ },
+ {
+  "voice": "alya",
+  "text": "I'm happy."
+ },
+ {
+  "voice": "tr",
+  "text": "Mutluyum."
+ },
+ {
+  "voice": "alya",
+  "text": "Under the table."
+ },
+ {
+  "voice": "alya",
+  "text": "In the kitchen."
+ },
+ {
+  "voice": "tr",
+  "text": "Mutfakta."
+ },
+ {
+  "voice": "alya",
+  "text": "Leo."
+ },
+ {
+  "voice": "tr",
+  "text": "Leo."
+ },
+ {
+  "voice": "alya",
+  "text": "My teacher."
+ },
+ {
+  "voice": "tr",
+  "text": "Öğretmenim."
+ },
+ {
+  "voice": "alya",
+  "text": "It's Mia's."
+ },
+ {
+  "voice": "tr",
+  "text": "Mia’nın."
+ },
+ {
+  "voice": "alya",
+  "text": "In the morning."
+ },
+ {
+  "voice": "tr",
+  "text": "Sabah."
+ },
+ {
+  "voice": "alya",
+  "text": "On Tuesday."
+ },
+ {
+  "voice": "tr",
+  "text": "Salı günü."
+ },
+ {
+  "voice": "alya",
+  "text": "It's a banana."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir muz."
+ },
+ {
+  "voice": "alya",
+  "text": "The purple one."
+ },
+ {
+  "voice": "tr",
+  "text": "Mor olanı."
+ },
+ {
+  "voice": "alya",
+  "text": "Five."
+ },
+ {
+  "voice": "tr",
+  "text": "Beş tane."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm seven years old."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm tired."
+ },
+ {
+  "voice": "tr",
+  "text": "Yorgunum."
+ },
+ {
+  "voice": "en",
+  "text": "Where is my bag?"
+ },
+ {
+  "voice": "tr",
+  "text": "Çantam nerede?"
+ },
+ {
+  "voice": "en",
+  "text": "Who is your teacher?"
+ },
+ {
+  "voice": "tr",
+  "text": "Öğretmenin kim?"
+ },
+ {
+  "voice": "en",
+  "text": "Whose pencil is it?"
+ },
+ {
+  "voice": "tr",
+  "text": "Bu kalem kimin?"
+ },
+ {
+  "voice": "en",
+  "text": "When is English?"
+ },
+ {
+  "voice": "tr",
+  "text": "İngilizce ne zaman?"
+ },
+ {
+  "voice": "en",
+  "text": "Which pen do you want?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hangi kalemi istiyorsun?"
+ },
+ {
+  "voice": "en",
+  "text": "How many carrots are there?"
+ },
+ {
+  "voice": "tr",
+  "text": "Kaç tane havuç var?"
+ },
+ {
+  "voice": "alya",
+  "text": "It's on the chair."
+ },
+ {
+  "voice": "alya",
+  "text": "It's Leo's."
+ },
+ {
+  "voice": "alya",
+  "text": "It's lilac."
+ },
+ {
+  "voice": "alya",
+  "text": "Miss Lale."
+ },
+ {
+  "voice": "alya",
+  "text": "On Monday."
+ },
+ {
+  "voice": "alya",
+  "text": "In the classroom."
+ },
+ {
+  "voice": "alya",
+  "text": "It's yellow."
+ },
+ {
+  "voice": "alya",
+  "text": "It's a pencil."
+ },
+ {
+  "voice": "alya",
+  "text": "In the bag."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got an apple."
+ },
+ {
+  "voice": "alya",
+  "text": "On Friday."
+ },
+ {
+  "voice": "alya",
+  "text": "The blue one."
+ },
+ {
+  "voice": "alya",
+  "text": "Two pens."
+ },
+ {
+  "voice": "alya",
+  "text": "Under the desk."
+ },
+ {
+  "voice": "alya",
+  "text": "Three."
+ },
+ {
+  "voice": "alya",
+  "text": "They're orange."
+ },
+ {
+  "voice": "alya",
+  "text": "In the fridge."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm fine."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm Alya."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm fine, thank you."
+ },
+ {
+  "voice": "en",
+  "text": "Question words! Look at the pictures."
+ },
+ {
+  "voice": "tr",
+  "text": "Soru kelimeleri! Her birinin bir resmi ve rengi var. Resmi hatırla, soruyu hatırla."
+ },
+ {
+  "voice": "en",
+  "text": "Listen to the answer. Open the right door!"
+ },
+ {
+  "voice": "tr",
+  "text": "Cevabı dinle. Bu cevabın sorusu hangi kapıda? Doğru kapıyı aç!"
+ },
+ {
+  "voice": "en",
+  "text": "Listen to the question. Find the answer!"
+ },
+ {
+  "voice": "tr",
+  "text": "Soruyu dinle. Doğru cevabı bul ve postala!"
+ },
+ {
+  "voice": "en",
+  "text": "Make the question. Fill the train!"
+ },
+ {
+  "voice": "tr",
+  "text": "Soruyu kur. Soru kelimesi hep en başta!"
+ },
+ {
+  "voice": "tr",
+  "text": "a banana, an apple: an sesli harften önce gelir. and ise ve demek: a banana and an apple."
+ },
+ {
+  "voice": "en",
+  "text": "a"
+ },
+ {
+  "voice": "slow",
+  "text": "a"
+ },
+ {
+  "voice": "tr",
+  "text": "bir"
+ },
+ {
+  "voice": "en",
+  "text": "an"
+ },
+ {
+  "voice": "slow",
+  "text": "an"
+ },
+ {
+  "voice": "tr",
+  "text": "bir (a, e, i, o, u önünde)"
+ },
+ {
+  "voice": "en",
+  "text": "and"
+ },
+ {
+  "voice": "slow",
+  "text": "and"
+ },
+ {
+  "voice": "tr",
+  "text": "ve"
+ },
+ {
+  "voice": "tr",
+  "text": "Tuesday Tu ile başlar: salı. Thursday Th ile başlar: perşembe. Haftada önce Tu, sonra Th gelir."
+ },
+ {
+  "voice": "tr",
+  "text": "hungry’de h var: hamburger yemek istiyorum! angry kızgın."
+ },
+ {
+  "voice": "en",
+  "text": "hungry"
+ },
+ {
+  "voice": "slow",
+  "text": "hungry"
+ },
+ {
+  "voice": "tr",
+  "text": "aç"
+ },
+ {
+  "voice": "en",
+  "text": "angry"
+ },
+ {
+  "voice": "slow",
+  "text": "angry"
+ },
+ {
+  "voice": "tr",
+  "text": "kızgın"
+ },
+ {
+  "voice": "tr",
+  "text": "thirsty’de s var: su içmek istiyorum! thirty otuz sayısı."
+ },
+ {
+  "voice": "en",
+  "text": "thirsty"
+ },
+ {
+  "voice": "slow",
+  "text": "thirsty"
+ },
+ {
+  "voice": "tr",
+  "text": "susamış"
+ },
+ {
+  "voice": "en",
+  "text": "thirty"
+ },
+ {
+  "voice": "slow",
+  "text": "thirty"
+ },
+ {
+  "voice": "tr",
+  "text": "otuz"
+ },
+ {
+  "voice": "tr",
+  "text": "kitchen k ile başlar: mutfak. chicken ch ile başlar: tavuk. Tavuk mutfakta pişer!"
+ },
+ {
+  "voice": "en",
+  "text": "kitchen"
+ },
+ {
+  "voice": "slow",
+  "text": "kitchen"
+ },
+ {
+  "voice": "tr",
+  "text": "mutfak"
+ },
+ {
+  "voice": "tr",
+  "text": "four dört, for için. forty kırk: forty’de u yok!"
+ },
+ {
+  "voice": "en",
+  "text": "four"
+ },
+ {
+  "voice": "slow",
+  "text": "four"
+ },
+ {
+  "voice": "tr",
+  "text": "dört"
+ },
+ {
+  "voice": "en",
+  "text": "for"
+ },
+ {
+  "voice": "slow",
+  "text": "for"
+ },
+ {
+  "voice": "tr",
+  "text": "için"
+ },
+ {
+  "voice": "en",
+  "text": "forty"
+ },
+ {
+  "voice": "slow",
+  "text": "forty"
+ },
+ {
+  "voice": "tr",
+  "text": "kırk"
+ },
+ {
+  "voice": "tr",
+  "text": "two iki, too de-da (Me too!), to bir yere doğru."
+ },
+ {
+  "voice": "en",
+  "text": "two"
+ },
+ {
+  "voice": "slow",
+  "text": "two"
+ },
+ {
+  "voice": "tr",
+  "text": "iki"
+ },
+ {
+  "voice": "en",
+  "text": "too"
+ },
+ {
+  "voice": "slow",
+  "text": "too"
+ },
+ {
+  "voice": "tr",
+  "text": "de, da"
+ },
+ {
+  "voice": "en",
+  "text": "to"
+ },
+ {
+  "voice": "slow",
+  "text": "to"
+ },
+ {
+  "voice": "tr",
+  "text": "-e, -a"
+ },
+ {
+  "voice": "tr",
+  "text": "Yakında this ve these. Uzakta that ve those. Tek ise this, that; çok ise these, those."
+ },
+ {
+  "voice": "en",
+  "text": "this"
+ },
+ {
+  "voice": "slow",
+  "text": "this"
+ },
+ {
+  "voice": "tr",
+  "text": "bu"
+ },
+ {
+  "voice": "en",
+  "text": "these"
+ },
+ {
+  "voice": "slow",
+  "text": "these"
+ },
+ {
+  "voice": "tr",
+  "text": "bunlar"
+ },
+ {
+  "voice": "en",
+  "text": "that"
+ },
+ {
+  "voice": "slow",
+  "text": "that"
+ },
+ {
+  "voice": "tr",
+  "text": "şu"
+ },
+ {
+  "voice": "en",
+  "text": "those"
+ },
+ {
+  "voice": "slow",
+  "text": "those"
+ },
+ {
+  "voice": "tr",
+  "text": "şunlar"
+ },
+ {
+  "voice": "en",
+  "text": "I've got an apple."
+ },
+ {
+  "voice": "en",
+  "text": "I've got a banana."
+ },
+ {
+  "voice": "en",
+  "text": "a sandwich and an apple"
+ },
+ {
+  "voice": "en",
+  "text": "I'm hungry. Pizza, please!"
+ },
+ {
+  "voice": "en",
+  "text": "She's angry."
+ },
+ {
+  "voice": "en",
+  "text": "I'm thirsty. Milk, please!"
+ },
+ {
+  "voice": "en",
+  "text": "twenty, thirty, forty"
+ },
+ {
+  "voice": "en",
+  "text": "The cook is in the kitchen."
+ },
+ {
+  "voice": "en",
+  "text": "I've got chicken for lunch."
+ },
+ {
+  "voice": "en",
+  "text": "One point for you!"
+ },
+ {
+  "voice": "en",
+  "text": "one, two, three, four"
+ },
+ {
+  "voice": "en",
+  "text": "I like tennis. Me too!"
+ },
+ {
+  "voice": "en",
+  "text": "I've got two apples."
+ },
+ {
+  "voice": "en",
+  "text": "Let's go to the gym!"
+ },
+ {
+  "voice": "en",
+  "text": "These are my pencils."
+ },
+ {
+  "voice": "en",
+  "text": "This is my bag."
+ },
+ {
+  "voice": "en",
+  "text": "I"
+ },
+ {
+  "voice": "tr",
+  "text": "I cümlenin başında, işi yapan benim: I am Alya."
+ },
+ {
+  "voice": "alya",
+  "text": "I am Alya."
+ },
+ {
+  "voice": "tr",
+  "text": "Ben Alya’yım."
+ },
+ {
+  "voice": "en",
+  "text": "me"
+ },
+ {
+  "voice": "tr",
+  "text": "me bana, beni demek: Look at me! Bana bak!"
+ },
+ {
+  "voice": "alya",
+  "text": "Look at me!"
+ },
+ {
+  "voice": "tr",
+  "text": "Bana bak!"
+ },
+ {
+  "voice": "en",
+  "text": "my"
+ },
+ {
+  "voice": "tr",
+  "text": "my yanında bir eşya ister: my bag, my glasses."
+ },
+ {
+  "voice": "alya",
+  "text": "This is my bag."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu benim çantam."
+ },
+ {
+  "voice": "en",
+  "text": "mine"
+ },
+ {
+  "voice": "tr",
+  "text": "mine yalnız durur, yanında eşya yok: It’s mine!"
+ },
+ {
+  "voice": "alya",
+  "text": "The bag is mine."
+ },
+ {
+  "voice": "tr",
+  "text": "Çanta benim."
+ },
+ {
+  "voice": "tr",
+  "text": "you sen: You are my friend."
+ },
+ {
+  "voice": "alya",
+  "text": "You are my friend."
+ },
+ {
+  "voice": "tr",
+  "text": "Sen benim arkadaşımsın."
+ },
+ {
+  "voice": "en",
+  "text": "your"
+ },
+ {
+  "voice": "tr",
+  "text": "your yanında bir eşya ister: your bag."
+ },
+ {
+  "voice": "alya",
+  "text": "Is this your bag?"
+ },
+ {
+  "voice": "tr",
+  "text": "Bu senin çantan mı?"
+ },
+ {
+  "voice": "en",
+  "text": "yours"
+ },
+ {
+  "voice": "tr",
+  "text": "yours yalnız durur: It’s yours!"
+ },
+ {
+  "voice": "alya",
+  "text": "It's yours."
+ },
+ {
+  "voice": "tr",
+  "text": "Senin."
+ },
+ {
+  "voice": "en",
+  "text": "I am seven."
+ },
+ {
+  "voice": "en",
+  "text": "Look at me!"
+ },
+ {
+  "voice": "en",
+  "text": "These are my glasses."
+ },
+ {
+  "voice": "en",
+  "text": "The lilac bag is mine."
+ },
+ {
+  "voice": "en",
+  "text": "Pass me the pen, please."
+ },
+ {
+  "voice": "en",
+  "text": "My favourite colour is lilac."
+ },
+ {
+  "voice": "en",
+  "text": "Is this your apple?"
+ },
+ {
+  "voice": "en",
+  "text": "The apple is yours."
+ },
+ {
+  "voice": "en",
+  "text": "Thank you!"
+ },
+ {
+  "voice": "en",
+  "text": "You are my friend."
+ },
+ {
+  "voice": "tr",
+  "text": "Sen benim arkadaşımsın. (sen)"
+ },
+ {
+  "voice": "en",
+  "text": "You are my friends."
+ },
+ {
+  "voice": "tr",
+  "text": "Siz benim arkadaşlarımsınız. (siz)"
+ },
+ {
+  "voice": "en",
+  "text": "I've got an orange."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir portakalım var. (portakal)"
+ },
+ {
+  "voice": "en",
+  "text": "The ball is orange."
+ },
+ {
+  "voice": "tr",
+  "text": "Top turuncu. (turuncu)"
+ },
+ {
+  "voice": "en",
+  "text": "My glasses are pink."
+ },
+ {
+  "voice": "tr",
+  "text": "Gözlüğüm pembe. (gözlük)"
+ },
+ {
+  "voice": "en",
+  "text": "Two glasses, please."
+ },
+ {
+  "voice": "tr",
+  "text": "İki bardak lütfen. (bardak)"
+ },
+ {
+  "voice": "en",
+  "text": "Look at my ring!"
+ },
+ {
+  "voice": "tr",
+  "text": "Yüzüğüme bak! (yüzük)"
+ },
+ {
+  "voice": "en",
+  "text": "Hold the rings!"
+ },
+ {
+  "voice": "tr",
+  "text": "Halkaları tut! (halka)"
+ },
+ {
+  "voice": "en",
+  "text": "That's right!"
+ },
+ {
+  "voice": "tr",
+  "text": "Bu doğru! (doğru)"
+ },
+ {
+  "voice": "en",
+  "text": "Turn right!"
+ },
+ {
+  "voice": "tr",
+  "text": "Sağa dön! (sağ)"
+ },
+ {
+  "voice": "en",
+  "text": "It's your turn."
+ },
+ {
+  "voice": "tr",
+  "text": "Sıra sende. (sıra)"
+ },
+ {
+  "voice": "en",
+  "text": "Turn around!"
+ },
+ {
+  "voice": "tr",
+  "text": "Arkanı dön! (dön)"
+ },
+ {
+  "voice": "tr",
+  "text": "Sana bir puan! (puan)"
+ },
+ {
+  "voice": "en",
+  "text": "Point to the board."
+ },
+ {
+  "voice": "tr",
+  "text": "Tahtayı göster. (göster)"
+ },
+ {
+  "voice": "en",
+  "text": "Twin words look the same. Look carefully!"
+ },
+ {
+  "voice": "tr",
+  "text": "İkiz kelimeler birbirine çok benziyor. Harflere dikkatle bak!"
+ },
+ {
+  "voice": "en",
+  "text": "Use the magnifier. Which word is right?"
+ },
+ {
+  "voice": "tr",
+  "text": "Büyüteci kullan. Boşluğa hangi kelime gelir?"
+ },
+ {
+  "voice": "en",
+  "text": "I, me, my, mine. Look and listen."
+ },
+ {
+  "voice": "tr",
+  "text": "I, me, my, mine: hepsi “ben” ile ilgili ama farklı yerlerde kullanılır."
+ },
+ {
+  "voice": "en",
+  "text": "I, me, my or mine?"
+ },
+ {
+  "voice": "tr",
+  "text": "I mi, me mi, my mi, mine mı? Kurala bak."
+ },
+ {
+  "voice": "en",
+  "text": "One word, two meanings! Listen and find the picture."
+ },
+ {
+  "voice": "tr",
+  "text": "Bir kelime, iki anlam! Cümleyi dinle, doğru resmi bul."
+ },
+ {
+  "voice": "alya",
+  "text": "Dear Diary,"
+ },
+ {
+  "voice": "tr",
+  "text": "Sevgili Günlük,"
+ },
+ {
+  "voice": "alya",
+  "text": "Good night!"
+ },
+ {
+  "voice": "tr",
+  "text": "İyi geceler!"
+ },
+ {
+  "voice": "en",
+  "text": "Today is Tuesday."
+ },
+ {
+  "voice": "alya",
+  "text": "I am happy."
+ },
+ {
+  "voice": "en",
+  "text": "I am happy."
+ },
+ {
+  "voice": "en",
+  "text": "My favourite lesson is English."
+ },
+ {
+  "voice": "alya",
+  "text": "For lunch, I've got a sandwich and an apple."
+ },
+ {
+  "voice": "en",
+  "text": "For lunch, I've got a sandwich and an apple."
+ },
+ {
+  "voice": "tr",
+  "text": "Öğle yemeğinde bir sandviçim ve bir elmam var."
+ },
+ {
+  "voice": "alya",
+  "text": "I haven't got cake."
+ },
+ {
+  "voice": "en",
+  "text": "I haven't got cake."
+ },
+ {
+  "voice": "tr",
+  "text": "Pastam yok."
+ },
+ {
+  "voice": "alya",
+  "text": "After school, I play tennis."
+ },
+ {
+  "voice": "en",
+  "text": "After school, I play tennis."
+ },
+ {
+  "voice": "tr",
+  "text": "Okuldan sonra tenis oynarım."
+ },
+ {
+  "voice": "en",
+  "text": "Today is Thursday."
+ },
+ {
+  "voice": "alya",
+  "text": "I am tired."
+ },
+ {
+  "voice": "en",
+  "text": "I am tired."
+ },
+ {
+  "voice": "alya",
+  "text": "We have Maths and Life Studies."
+ },
+ {
+  "voice": "en",
+  "text": "We have Maths and Life Studies."
+ },
+ {
+  "voice": "tr",
+  "text": "Matematik ve hayat bilgisi dersimiz var."
+ },
+ {
+  "voice": "alya",
+  "text": "For lunch, I've got pizza and peas."
+ },
+ {
+  "voice": "en",
+  "text": "For lunch, I've got pizza and peas."
+ },
+ {
+  "voice": "tr",
+  "text": "Öğle yemeğinde pizzam ve bezelyem var."
+ },
+ {
+  "voice": "alya",
+  "text": "My friend Mia has a banana."
+ },
+ {
+  "voice": "en",
+  "text": "My friend Mia has a banana."
+ },
+ {
+  "voice": "tr",
+  "text": "Arkadaşım Mia’nın bir muzu var."
+ },
+ {
+  "voice": "alya",
+  "text": "After school, I play volleyball."
+ },
+ {
+  "voice": "en",
+  "text": "After school, I play volleyball."
+ },
+ {
+  "voice": "tr",
+  "text": "Okuldan sonra voleybol oynarım."
+ },
+ {
+  "voice": "alya",
+  "text": "For lunch, I've got a sandwich."
+ },
+ {
+  "voice": "tr",
+  "text": "Öğle yemeğinde bir sandviçim var."
+ },
+ {
+  "voice": "en",
+  "text": "happy"
+ },
+ {
+  "voice": "slow",
+  "text": "happy"
+ },
+ {
+  "voice": "en",
+  "text": "tennis"
+ },
+ {
+  "voice": "slow",
+  "text": "tennis"
+ },
+ {
+  "voice": "en",
+  "text": "This is my diary. Listen and read."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu benim günlüğüm. Günlükte kullanacağın cümleleri dinle ve oku."
+ },
+ {
+  "voice": "en",
+  "text": "Look at the pictures and write your diary!"
+ },
+ {
+  "voice": "tr",
+  "text": "Resimlere bak ve doğru kelimeyi seç. Her doğru cevap günlüğüne yazılacak!"
+ },
+ {
+  "voice": "en",
+  "text": "A new day! Write your diary again."
+ },
+ {
+  "voice": "tr",
+  "text": "Yeni bir gün! Günlüğünü yine yaz."
+ },
+ {
+  "voice": "en",
+  "text": "Your diary page is ready!"
+ },
+ {
+  "voice": "tr",
+  "text": "Günlük sayfan hazır!"
+ },
+ {
+  "voice": "en",
+  "text": "Jump!"
+ },
+ {
+  "voice": "tr",
+  "text": "Zıpla!"
+ },
+ {
+  "voice": "tr",
+  "text": "Arkanı dön!"
+ },
+ {
+  "voice": "en",
+  "text": "Touch your toes!"
+ },
+ {
+  "voice": "tr",
+  "text": "Ayak parmaklarına dokun!"
+ },
+ {
+  "voice": "en",
+  "text": "Stand on one leg!"
+ },
+ {
+  "voice": "tr",
+  "text": "Tek ayak üstünde dur!"
+ },
+ {
+  "voice": "en",
+  "text": "Arms up!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kollar yukarı!"
+ },
+ {
+  "voice": "tr",
+  "text": "Sağa dön!"
+ },
+ {
+  "voice": "en",
+  "text": "Sit down!"
+ },
+ {
+  "voice": "tr",
+  "text": "Otur!"
+ },
+ {
+  "voice": "en",
+  "text": "Run!"
+ },
+ {
+  "voice": "tr",
+  "text": "Koş!"
+ },
+ {
+  "voice": "en",
+  "text": "Coach says! Look and listen."
+ },
+ {
+  "voice": "tr",
+  "text": "Koç ne diyor? Hareketlere bak ve dinle."
+ },
+ {
+  "voice": "en",
+  "text": "Listen to the coach. Find the move!"
+ },
+ {
+  "voice": "tr",
+  "text": "Koçu dinle. Doğru hareketi bul!"
+ },
+ {
+  "voice": "en",
+  "text": "Walk on the beam! Every right word is one step."
+ },
+ {
+  "voice": "tr",
+  "text": "Denge aletinde yürü! Her doğru kelime bir adım."
+ },
+ {
+  "voice": "en",
+  "text": "Jump on the trampoline! Catch the number."
+ },
+ {
+  "voice": "tr",
+  "text": "Trambolinde zıpla! Söylenen sayıyı yakala."
+ },
+ {
+  "voice": "en",
+  "text": "Ribbon dance! Catch the right food."
+ },
+ {
+  "voice": "tr",
+  "text": "Kurdele dansı! Söylenen yemeği yakala."
+ },
+ {
+  "voice": "en",
+  "text": "Hold the rings! Make the sentence."
+ },
+ {
+  "voice": "tr",
+  "text": "Halkalara tutun! Cümleyi kur."
+ },
+ {
+  "voice": "en",
+  "text": "The judges are watching. Write the word!"
+ },
+ {
+  "voice": "tr",
+  "text": "Jüri izliyor! Kelimeyi dinle ve yaz."
+ },
+ {
+  "voice": "en",
+  "text": "one"
+ },
+ {
+  "voice": "en",
+  "text": "three"
+ },
+ {
+  "voice": "en",
+  "text": "five"
+ },
+ {
+  "voice": "en",
+  "text": "six"
+ },
+ {
+  "voice": "en",
+  "text": "seven"
+ },
+ {
+  "voice": "en",
+  "text": "eight"
+ },
+ {
+  "voice": "en",
+  "text": "nine"
+ },
+ {
+  "voice": "en",
+  "text": "ten"
+ },
+ {
+  "voice": "en",
+  "text": "eleven"
+ },
+ {
+  "voice": "en",
+  "text": "twelve"
+ },
+ {
+  "voice": "en",
+  "text": "thirteen"
+ },
+ {
+  "voice": "en",
+  "text": "fourteen"
+ },
+ {
+  "voice": "en",
+  "text": "fifteen"
+ },
+ {
+  "voice": "en",
+  "text": "sixteen"
+ },
+ {
+  "voice": "en",
+  "text": "seventeen"
+ },
+ {
+  "voice": "en",
+  "text": "eighteen"
+ },
+ {
+  "voice": "en",
+  "text": "nineteen"
+ },
+ {
+  "voice": "en",
+  "text": "twenty"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-one"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-two"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-three"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-four"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-five"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-six"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-seven"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-eight"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-nine"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-one"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-two"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-three"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-four"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-five"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-six"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-seven"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-eight"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-nine"
+ },
+ {
+  "voice": "en",
+  "text": "forty-one"
+ },
+ {
+  "voice": "en",
+  "text": "forty-two"
+ },
+ {
+  "voice": "en",
+  "text": "forty-three"
+ },
+ {
+  "voice": "en",
+  "text": "forty-four"
+ },
+ {
+  "voice": "en",
+  "text": "forty-five"
+ },
+ {
+  "voice": "en",
+  "text": "forty-six"
+ },
+ {
+  "voice": "en",
+  "text": "forty-seven"
+ },
+ {
+  "voice": "en",
+  "text": "forty-eight"
+ },
+ {
+  "voice": "en",
+  "text": "forty-nine"
+ },
+ {
+  "voice": "en",
+  "text": "fifty"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-one"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-two"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-three"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-four"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-five"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-six"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-seven"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-eight"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-nine"
+ },
+ {
+  "voice": "en",
+  "text": "sixty"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-one"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-two"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-three"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-four"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-five"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-six"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-seven"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-eight"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-nine"
+ },
+ {
+  "voice": "en",
+  "text": "seventy"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-one"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-two"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-three"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-four"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-five"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-six"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-seven"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-eight"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-nine"
+ },
+ {
+  "voice": "en",
+  "text": "eighty"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-one"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-two"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-three"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-four"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-five"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-six"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-seven"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-eight"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-nine"
+ },
+ {
+  "voice": "en",
+  "text": "ninety"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-one"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-two"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-three"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-four"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-five"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-six"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-seven"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-eight"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-nine"
+ },
+ {
+  "voice": "en",
+  "text": "one hundred"
+ }
+]
