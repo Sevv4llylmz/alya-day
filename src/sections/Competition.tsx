@@ -118,7 +118,7 @@ type Phase = 'ready' | 'perform' | 'cheer' | 'oops' | 'sad'
  * Right at the first try: Alya does the move, the judges lift 10, 10, 10 and the crowd claps.
  * A mistake: Alya wobbles and is a little sad, the judges lift 5; she still finds the right answer and does the move.
  */
-export function Stage({ event, title, rounds: given, pose, onDone }: { event: string; title: string; rounds: Round[]; pose: EventPose; onDone: () => void }) {
+export function Stage({ event, rounds: given, pose, onDone }: { event: string; rounds: Round[]; pose: EventPose; onDone: () => void }) {
   const [rounds] = useState(given)
   const [i, setI] = useState(0)
   const [wrong, setWrong] = useState<string[]>([])
@@ -130,7 +130,6 @@ export function Stage({ event, title, rounds: given, pose, onDone }: { event: st
   const later = (f: () => void, ms: number) => timers.current.push(window.setTimeout(f, ms))
   const r = rounds[i]
   const opts = useMemo(() => shuffle(r.options), [r.key])
-  const { got } = useTotals()
 
   useEffect(() => startEvent(event), [event])
   useEffect(() => {
@@ -195,12 +194,6 @@ export function Stage({ event, title, rounds: given, pose, onDone }: { event: st
     <>
       <div className="body quiz comp">
         <div className="arena">
-          <div className="arena-board">
-            <b>{title}</b>
-            <span>
-              <Trophy size={18} /> {got}
-            </span>
-          </div>
           <div className="arena-mat">
             <div className="mat-shadow" />
             <Pose keys={alya[phase]} cls={'arena-alya ' + phase} />

@@ -320,3 +320,56 @@ html, body, #root { height: 100%; overflow: hidden; }
    shows the same map blurred */
 .map-cover::before { content: ''; position: absolute; inset: -30px; background: var(--map) center / cover no-repeat; filter: blur(16px) saturate(1.1); }
 .map-box.l { width: 100vw; height: auto; aspect-ratio: 1672 / 941; }
+
+/* phones: only the open step shows its name, the others are small numbered dots, so the list stays on one line */
+@media (max-width: 820px) {
+  .step:not(.now) .step-l { display: none; }
+  .step:not(.now) { min-width: 30px; padding: 3px 6px; font-size: 14px; }
+  .step:not(.now) .step-n { letter-spacing: -1px; }
+  .step.now { font-size: 14px; }
+}
+/* the step list may never be wider than the screen: it wraps instead */
+.steps-row { max-width: 100%; }
+.steps-row > .steps { min-width: 0; max-width: 100%; flex-shrink: 1; }
+/* small phones: the "tap for Turkish" line would sit on the words, so it becomes a small turn icon in the corner */
+@media (max-width: 820px) and (max-height: 700px) {
+  .face .hint { bottom: 8px; right: 10px; left: auto; width: 30px; height: 30px; justify-content: center; border-radius: 50%; background: #f1eafa; }
+  .face .hint .hint-t { display: none; }
+}
+@media (max-width: 400px) {
+  .steps { gap: 3px; }
+  .step:not(.now) { min-width: 26px; padding: 2px 4px; font-size: 13px; }
+}
+/* small phones: the picture above the answers keeps a real size; the answers get a little tighter */
+@media (max-width: 820px) and (max-height: 700px) {
+  .quiz-visual { min-height: 17vh; }
+  .options.words .choice { padding: 6px 12px; }
+  .quiz-side, .options.words { gap: 6px; }
+  .options.pics .choice { width: min(40vw, 17vh, 220px); height: min(40vw, 17vh, 220px); }
+}
+/* a question that is taller than its space starts at the top instead of slipping under the header */
+.quiz { justify-content: safe center; }
+.deck-body { justify-content: safe center; }
+/* short phones (about 640 px tall): a one-line place title, a smaller line and the ticket counter beside the steps */
+@media (max-width: 820px) and (max-height: 700px) {
+  .bubble-title { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .bubble-title .num.small { display: none; }
+  .bubble .en { font-size: 16px; }
+  .hdr .bubble { padding: 6px 12px; }
+  .steps-row { gap: 4px; flex-wrap: nowrap; }
+  .steps-row > .steps { flex: 0 1 auto; }
+  .ticket-badge { font-size: 13px; }
+}
+@media (max-width: 820px) and (max-height: 700px) {
+  .steps-row.steps-row > .steps { flex: 0 1 auto; }
+  .options.words .choice { min-height: 0; }
+}
+@media (max-width: 820px) and (max-height: 700px) {
+  .quiz-side .ask-btn { padding: 4px 14px; }
+  .quiz-side .ask-btn svg { width: 26px; height: 26px; }
+}
+/* short phones: the listen button sits beside the question, not above it */
+@media (max-width: 820px) and (max-height: 700px) {
+  .quiz-side:has(> .ask-btn + .caption) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .quiz-side:has(> .ask-btn + .caption) > .options { grid-column: 1 / -1; }
+}

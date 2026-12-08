@@ -3,6 +3,31 @@ import { gapText, type Gap, type Line, type Voice } from '../content'
 import type { FlipCard } from '../components/Deck'
 import { Solved, type Round } from '../components/Quiz'
 import { img } from '../components/ui'
+import { play } from '../audio'
+
+/** a long question with its own pink TR button: the Turkish appears under it and is read aloud */
+export function AskTr({ line }: { line: Line }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <span className="q-text ask-tr">
+      <span>
+        {line.en}{' '}
+        <button
+          className="tr-mini"
+          aria-label="Türkçesi"
+          onClick={(e) => {
+            e.stopPropagation()
+            setOpen(true)
+            play('tr', line.tr)
+          }}
+        >
+          TR
+        </button>
+      </span>
+      {open && <small>{line.tr}</small>}
+    </span>
+  )
+}
 
 /** a picture from public/assets; if it is missing (not drawn yet) the emoji stands in */
 export function Pic({ k, cls = 'big-pic', icon }: { k?: string; cls?: string; icon?: string }) {

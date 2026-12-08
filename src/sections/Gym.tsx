@@ -32,12 +32,12 @@ const same = (k: string) => ({ idle: k, move: () => k })
 
 export const gymSteps: StepDef[] = [
   { name: 'Warm up', line: GYM.warm, render: (done) => <Deck onDone={done} cards={MOVES.map((m) => lineCard(m.id, m.pic, m.line))} /> },
-  { name: 'Floor', line: GYM.floor, render: (done) => <Stage event="floor" title="Floor · Yer" rounds={floorRounds()} pose={{ idle: 'gym/stand', move: moveOf }} onDone={done} /> },
-  { name: 'Beam', line: GYM.beam, render: (done) => <Stage event="beam" title="Beam · Denge" rounds={beamRounds()} pose={same('gym/beam')} onDone={done} /> },
+  { name: 'Floor', line: GYM.floor, render: (done) => <Stage event="floor" rounds={floorRounds()} pose={{ idle: 'gym/stand', move: moveOf }} onDone={done} /> },
+  { name: 'Beam', line: GYM.beam, render: (done) => <Stage event="beam" rounds={beamRounds()} pose={same('gym/beam')} onDone={done} /> },
   { name: 'Trampoline', line: GYM.trampoline, render: (done) => <Judged event="trampoline"><Juggle onDone={done} /></Judged> },
-  { name: 'Rings', line: GYM.rings, render: (done) => <Stage event="rings" title="Rings · Halka" rounds={haveRounds().slice(0, 6)} pose={same('gym/rings')} onDone={done} /> },
-  { name: 'Ribbon', line: GYM.ribbon, render: (done) => <Stage event="ribbon" title="Ribbon · Kurdele" rounds={answerRounds().slice(0, 6)} pose={same('gym/ribbon')} onDone={done} /> },
-  { name: 'Hoop', line: GYM.hoop, render: (done) => <Stage event="hoop" title="Hoop · Çember" rounds={twoRounds().slice(0, 6)} pose={same('gym/hoop')} onDone={done} /> },
+  { name: 'Rings', line: GYM.rings, render: (done) => <Stage event="rings" rounds={haveRounds().slice(0, 6)} pose={same('gym/rings')} onDone={done} /> },
+  { name: 'Ribbon', line: GYM.ribbon, render: (done) => <Stage event="ribbon" rounds={answerRounds().slice(0, 6)} pose={same('gym/ribbon')} onDone={done} /> },
+  { name: 'Hoop', line: GYM.hoop, render: (done) => <Stage event="hoop" rounds={twoRounds().slice(0, 6)} pose={same('gym/hoop')} onDone={done} /> },
   { name: 'Judges', line: GYM.write, render: (done) => <Judged event="write"><Write items={wordItems(GYM_WRITE)} onDone={done} /></Judged> },
   { name: 'Medal', line: GYM.awards, render: (done) => <Awards onDone={done} /> },
 ]

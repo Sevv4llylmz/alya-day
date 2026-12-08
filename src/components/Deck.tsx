@@ -55,13 +55,13 @@ export function Deck({ cards, onDone, wide = false }: { cards: FlipCard[]; onDon
               <span className="face front">
                 {c.front}
                 <span className="hint">
-                  <RotateCcw size={18} /> Türkçesi için dokun
+                  <RotateCcw size={18} /> <span className="hint-t">Türkçesi için dokun</span>
                 </span>
               </span>
               <span className="face back">
                 {c.back}
                 <span className="hint">
-                  <RotateCcw size={18} /> İngilizcesi için dokun
+                  <RotateCcw size={18} /> <span className="hint-t">İngilizcesi için dokun</span>
                 </span>
               </span>
             </button>

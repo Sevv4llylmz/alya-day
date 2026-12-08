@@ -47,6 +47,7 @@ export function haveChart(): FlipCard {
         <span className="chart-list">
           {ps.map((p) => (
             <Tap key={p.w} cls="chart-row" say={[{ voice: 'en', text: `${cap(p.w)} ${verb}.` }]}>
+              <Pic k={p.pic} cls="chart-pic" />
               <b>{p.w}</b>
               <small>{p.tr}</small>
             </Tap>

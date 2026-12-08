@@ -33,9 +33,14 @@ export function Board({ word, locked, glow }: { word: string; locked: boolean; g
       const one = Math.min(160, (w - (count - 1) * 8) / count, h - 20)
       const per = Math.ceil(count / 2)
       const two = Math.min(160, (w - (per - 1) * 8) / per, (h - 30) / 2)
-      // whichever gives the bigger boxes (tablets upright: two rows of big boxes)
-      setSize(Math.max(40, one, two))
-      setWrap(two > one + 4)
+      // whichever gives the bigger boxes (tablets upright: two rows of big boxes);
+      // on narrow phones the boxes must never be wider than the screen
+      const w1 = (w - (count - 1) * 8) / count
+      const w2 = (w - (per - 1) * 8) / per
+      const rows2 = two > one + 4 || w1 < 40
+      const s = rows2 ? Math.min(160, w2, Math.max(40, (h - 30) / 2)) : Math.min(160, w1, Math.max(40, h - 20))
+      setSize(Math.max(30, Math.floor(s)))
+      setWrap(rows2)
     }
     fit()
     const ro = new ResizeObserver(fit)

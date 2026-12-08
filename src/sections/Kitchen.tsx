@@ -4,7 +4,7 @@ import { Quiz, Solved, type Round } from '../components/Quiz'
 import { img, shuffle } from '../components/ui'
 import { Train } from './games/Train'
 import { Write, blankItems } from './games/Write'
-import { Pic, lineCard } from './common'
+import { AskTr, Pic, lineCard } from './common'
 import type { StepDef } from './Section'
 
 /** the open fridge with food on its shelves */
@@ -87,7 +87,7 @@ const sayRounds = (): Round[] =>
     key: 'say' + k,
     ask: { voice: 'en', text: s.ask.en },
     visual: <Pic k={s.pic} />,
-    caption: <span className="q-text">{s.ask.en}</span>,
+    caption: <AskTr key={s.ask.en} line={s.ask} />,
     captionDone: <Solved tr={s.tr}>{s.answer}</Solved>,
     options: s.options.map((o) => ({ id: o, body: <span className="opt-text small">{o}</span> })),
     answer: s.answer,

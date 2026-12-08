@@ -4,6 +4,7 @@ import { Quiz, Solved, type Round } from '../components/Quiz'
 import { pick, shuffle } from '../components/ui'
 import { Balloons } from './games/Balloons'
 import { Write, wordItems } from './games/Write'
+import type { FlipCard } from '../components/Deck'
 import { Pic, lineCard, picCard } from './common'
 import type { StepDef } from './Section'
 
@@ -93,13 +94,51 @@ function friendRounds(): Round[] {
   return [...yesNo.slice(0, 6), ...shuffle(which)]
 }
 
+/** a friend's question with its two answers, English in front and Turkish on the back */
+const talkCard = (t: (typeof TALK)[number]): FlipCard => {
+  const qVoice = t.id === 'play' ? 'alya' : 'en'
+  return {
+    key: 'talk-' + t.id,
+    front: (
+      <>
+        <Pic k={t.pic} cls="card-pic" />
+        <span className="card-sentence talk-q">{t.q.en}</span>
+        <span className="talk-ans">
+          <span className="yes">{t.yes.en}</span>
+          <span className="no">{t.no.en}</span>
+        </span>
+      </>
+    ),
+    back: (
+      <>
+        <span className="card-sentence tr-s talk-q">{t.q.tr}</span>
+        <span className="talk-ans tr">
+          <span className="yes">{t.yes.tr}</span>
+          <span className="no">{t.no.tr}</span>
+        </span>
+      </>
+    ),
+    say: [
+      { voice: qVoice, text: t.q.en },
+      { voice: 'alya', text: t.yes.en },
+      { voice: 'alya', text: t.no.en },
+    ],
+    sayBack: [
+      { voice: 'tr', text: t.q.tr },
+      { voice: 'tr', text: t.yes.tr },
+      { voice: 'tr', text: t.no.tr },
+    ],
+  }
+}
+
 const lessonWords = [...SUBJECTS, ...DAYS.map((d) => ({ ...d, id: '', icon: '📅' }))]
 export const schoolSteps: StepDef[] = [
   { name: 'Teacher says', line: ST.cmds, render: (done) => <Deck onDone={done} cards={COMMANDS.map((c) => lineCard(c.id, c.pic, c.line))} /> },
   { name: 'Listen and do', line: ST.do, render: (done) => <Quiz rounds={doRounds()} onDone={done} /> },
-  { name: 'Book words', line: ST.tasks, render: (done) => <Deck onDone={done} cards={BOOK_TASKS.map((b, k) => picCard('b' + k, b.pic, b.en, b.tr, { big: false }))} /> },
+  { name: 'Teacher talk', line: ST.tasks, render: (done) => <Deck onDone={done} cards={BOOK_TASKS.map((b, k) => picCard('b' + k, b.pic, b.en, b.tr, { big: false }))} /> },
   { name: 'Lessons, days', line: ST.lessons, render: (done) => <Deck onDone={done} cards={lessonWords.map((w) => picCard(w.w, w.id ? 'subject/' + w.id : undefined, w.w, w.tr, { icon: w.icon }))} /> },
   { name: 'Timetable', line: ST.timetable, render: (done) => <Quiz rounds={timetableRounds()} onDone={done} /> },
+  { name: 'Friends talk', line: ST.talk, render: (done) => <Deck onDone={done} cards={TALK.map(talkCard)} /> },
   { name: 'Friends', line: ST.friends, render: (done) => <Quiz rounds={friendRounds()} onDone={done} /> },
   { name: 'Balloons', line: GT.balloons, render: (done) => <Balloons words={lessonWords} onDone={done} /> },
   { name: 'Write', line: GT.write, render: (done) => <Write items={wordItems(lessonWords)} onDone={done} /> },

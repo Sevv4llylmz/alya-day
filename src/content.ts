@@ -147,14 +147,14 @@ export const HAVES: HaveCard[] = [
   H('alya/you', 'You', 'have', 'pink glasses', 'Senin pembe gözlüğün var.'),
 ]
 /** the have / has chart: every pronoun on its own line, an arrow to its verb */
-export const PRONOUNS: { w: string; tr: string; verb: 'have' | 'has' }[] = [
-  { w: 'I', tr: 'ben', verb: 'have' },
-  { w: 'you', tr: 'sen, siz', verb: 'have' },
-  { w: 'we', tr: 'biz', verb: 'have' },
-  { w: 'they', tr: 'onlar', verb: 'have' },
-  { w: 'he', tr: 'o (erkek)', verb: 'has' },
-  { w: 'she', tr: 'o (kız)', verb: 'has' },
-  { w: 'it', tr: 'o (eşya, hayvan)', verb: 'has' },
+export const PRONOUNS: { w: string; tr: string; verb: 'have' | 'has'; pic: string }[] = [
+  { w: 'I', tr: 'ben', verb: 'have', pic: 'alya/i' },
+  { w: 'you', tr: 'sen, siz', verb: 'have', pic: 'alya/you' },
+  { w: 'we', tr: 'biz', verb: 'have', pic: 'scene/we' },
+  { w: 'they', tr: 'onlar', verb: 'have', pic: 'scene/they' },
+  { w: 'he', tr: 'o (erkek)', verb: 'has', pic: 'scene/he' },
+  { w: 'she', tr: 'o (kız)', verb: 'has', pic: 'scene/she' },
+  { w: 'it', tr: 'o (eşya, hayvan)', verb: 'has', pic: 'scene/it' },
 ]
 PRONOUNS.forEach((p) => (reg('en', `${p.w === 'I' ? 'I' : p.w[0].toUpperCase() + p.w.slice(1)} ${p.verb}.`), reg('tr', p.tr)))
 export const HAVE_TIP = { is: reg('en', 'he is, he has'), tr: reg('tr', 'is alan kelimeler has alır') }
@@ -264,14 +264,14 @@ export const COMMANDS: Cmd[] = [
   C('tidy', 'Tidy up, please.', 'Topla lütfen.'),
   C('listen', 'Listen!', 'Dinle!'),
 ]
-/** the book's own instructions, the ones she reads above every exercise */
+/** more of what the teacher says every day in class */
 export const BOOK_TASKS: { en: string; tr: string; pic: string }[] = [
-  { en: 'Listen and say.', tr: 'Dinle ve söyle.', pic: 'class/listen' },
-  { en: 'Read and draw lines.', tr: 'Oku ve çizgilerle eşleştir.', pic: 'class/write' },
-  { en: 'Tick or cross.', tr: 'Doğruysa tik, yanlışsa çarpı koy.', pic: 'class/write' },
-  { en: 'Ask and answer.', tr: 'Sor ve cevap ver.', pic: 'class/hands' },
-  { en: 'Find a friend.', tr: 'Bir arkadaş bul.', pic: 'scene/we' },
-  { en: 'Listen and sing.', tr: 'Dinle ve şarkı söyle.', pic: 'class/listen' },
+  { en: 'Good morning, class!', tr: 'Günaydın çocuklar!', pic: 'teacher/happy' },
+  { en: 'Come here, please.', tr: 'Buraya gel lütfen.', pic: 'teacher/point' },
+  { en: 'Repeat after me.', tr: 'Benden sonra tekrar et.', pic: 'teacher/talk' },
+  { en: 'Work with a friend.', tr: 'Bir arkadaşınla çalış.', pic: 'scene/we' },
+  { en: 'Well done!', tr: 'Aferin! Çok güzel!', pic: 'teacher/clap' },
+  { en: 'See you tomorrow!', tr: 'Yarın görüşürüz!', pic: 'alya/wave' },
 ]
 BOOK_TASKS.forEach((b) => (reg('en', b.en), reg('tr', b.tr)))
 export const SUBJECTS: (Word & { id: string; icon: string })[] = [
@@ -314,9 +314,10 @@ export const TALK: Talk[] = [
 export const ST = {
   cmds: L('Teacher says! Look and listen.', 'Öğretmen ne diyor? Bak ve dinle. Bunları okulda çok duyacaksın.'),
   do: L('Listen. What does Alya do?', 'Dinle. Alya ne yapmalı? Doğru resmi bul.'),
-  tasks: L('Read the book: what do you do?', 'Kitaptaki yönergeler. Ne yapacağını anla.'),
+  tasks: L('What does the teacher say? Listen.', 'Öğretmen sınıfta bunları da her gün söyler. Dinle ve öğren.'),
   lessons: L('Lessons and days. Tap the cards.', 'Dersler ve haftanın yedi günü. Kartlara dokun. Salı ile perşembeye dikkat!'),
   timetable: L("Look at the timetable. What's the next lesson?", 'Ders programına bak. İkinci satırdaki resim sıradaki dersi gösteriyor. Hangisi?'),
+  talk: L('Talk with your friends. Listen and learn.', 'Arkadaşlarınla konuşurken bunları kullanırsın. Dinle ve öğren. Karta dokunursan Türkçesi çıkar.'),
   friends: L('Your friends ask you. Look and answer!', 'Arkadaşların sana soruyor. Resme bak ve cevap ver!'),
 }
 

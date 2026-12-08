@@ -135,8 +135,9 @@ export function Steps({ names, at, onPick }: { names: string[]; at: number; onPi
   return (
     <div className="steps">
       {names.map((s, i) => (
-        <button key={s} className={'step' + (i < at ? ' done' : i === at ? ' now' : '')} onClick={() => onPick?.(i)}>
-          {i + 1}. {s}
+        <button key={s} className={'step' + (i < at ? ' done' : i === at ? ' now' : '')} onClick={() => onPick?.(i)} aria-label={`${i + 1}. ${s}`}>
+          <span className="step-n">{i + 1}.</span>
+          <span className="step-l"> {s}</span>
         </button>
       ))}
     </div>

@@ -1125,51 +1125,47 @@
  },
  {
   "voice": "en",
-  "text": "Listen and say."
+  "text": "Good morning, class!"
  },
  {
   "voice": "tr",
-  "text": "Dinle ve söyle."
+  "text": "Günaydın çocuklar!"
  },
  {
   "voice": "en",
-  "text": "Read and draw lines."
+  "text": "Come here, please."
  },
  {
   "voice": "tr",
-  "text": "Oku ve çizgilerle eşleştir."
+  "text": "Buraya gel lütfen."
  },
  {
   "voice": "en",
-  "text": "Tick or cross."
+  "text": "Repeat after me."
  },
  {
   "voice": "tr",
-  "text": "Doğruysa tik, yanlışsa çarpı koy."
+  "text": "Benden sonra tekrar et."
  },
  {
   "voice": "en",
-  "text": "Ask and answer."
+  "text": "Work with a friend."
  },
  {
   "voice": "tr",
-  "text": "Sor ve cevap ver."
+  "text": "Bir arkadaşınla çalış."
+ },
+ {
+  "voice": "tr",
+  "text": "Aferin! Çok güzel!"
  },
  {
   "voice": "en",
-  "text": "Find a friend."
+  "text": "See you tomorrow!"
  },
  {
   "voice": "tr",
-  "text": "Bir arkadaş bul."
- },
- {
-  "voice": "en",
-  "text": "Listen and sing."
- },
- {
-  "voice": "tr",
-  "text": "Dinle ve şarkı söyle."
+  "text": "Yarın görüşürüz!"
  },
  {
   "voice": "en",
@@ -1577,11 +1573,11 @@
  },
  {
   "voice": "en",
-  "text": "Read the book: what do you do?"
+  "text": "What does the teacher say? Listen."
  },
  {
   "voice": "tr",
-  "text": "Kitaptaki yönergeler. Ne yapacağını anla."
+  "text": "Öğretmen sınıfta bunları da her gün söyler. Dinle ve öğren."
  },
  {
   "voice": "en",
@@ -1598,6 +1594,14 @@
  {
   "voice": "tr",
   "text": "Ders programına bak. İkinci satırdaki resim sıradaki dersi gösteriyor. Hangisi?"
+ },
+ {
+  "voice": "en",
+  "text": "Talk with your friends. Listen and learn."
+ },
+ {
+  "voice": "tr",
+  "text": "Arkadaşlarınla konuşurken bunları kullanırsın. Dinle ve öğren. Karta dokunursan Türkçesi çıkar."
  },
  {
   "voice": "en",
