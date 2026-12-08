@@ -429,8 +429,9 @@ svg.twin-arrow { width: min(6cqh, 4cqw); height: auto; }
 .quiz-visual .tray-scene { width: min(100cqw, 520px, 160cqh); max-height: 100cqh; }
 @media (max-width: 820px), (orientation: portrait) {
   .quiz-visual .timetable { border-width: 6px; padding: min(14px, 2.5cqh) 14px; gap: min(10px, 2cqh); min-width: min(300px, 86cqw); }
-  .quiz-visual .tt-day { font-size: min(clamp(26px, 3.4vw, 40px), 10cqh); line-height: 1.1; }
-  .quiz-visual .tt-row { font-size: min(clamp(22px, 2.8vw, 34px), 6.5cqh); padding: min(6px, 1.2cqh) 12px; }
+  .quiz-visual:has(.timetable) { min-height: 28vh; }
+  .quiz-visual .tt-day { font-size: max(20px, min(clamp(26px, 3.4vw, 40px), 10cqh)); line-height: 1.1; }
+  .quiz-visual .tt-row { font-size: max(16px, min(clamp(22px, 2.8vw, 34px), 6.5cqh)); padding: min(6px, 1.2cqh) 12px; }
 }
 /* the diary never spills over its notebook: the side starts at the top when it is full */
 .diary-side { justify-content: safe center; }
@@ -447,10 +448,15 @@ svg.twin-arrow { width: min(6cqh, 4cqw); height: auto; }
 }
 @media (max-width: 820px) and (max-height: 700px) {
   .quiz-visual:has(.timetable) { min-height: 29vh; }
-  .quiz-visual .tt-day { font-size: min(clamp(26px, 3.4vw, 40px), 11cqh); }
-  .quiz-visual .tt-row { font-size: min(clamp(22px, 2.8vw, 34px), 8cqh); }
+  .quiz-visual .tt-day { font-size: max(18px, min(clamp(26px, 3.4vw, 40px), 11cqh)); }
+  .quiz-visual .tt-row { font-size: max(14px, min(clamp(22px, 2.8vw, 34px), 8cqh)); }
   .diary-book { max-height: 26%; }
 }
 @media (max-width: 820px) and (max-height: 700px) {
-  .quiz-visual:has(.timetable) { min-height: 24vh; }
+  .quiz-visual:has(.timetable) { min-height: 21vh; }
+}
+/* short phones: four word answers sit 2 x 2, and the competition stage is a little lower */
+@media (max-width: 820px) and (max-height: 700px) {
+  .options.words:has(> :nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; }
+  .comp .arena { flex: 1 0 19vh; }
 }
