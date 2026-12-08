@@ -127,9 +127,28 @@ export async function playBoth(en: string, tr: string) {
 if (typeof window !== 'undefined') window.addEventListener('pointerdown', () => ctx && ctx.state !== 'running' && ctx.resume())
 
 /** little game sounds, made on the fly (no files) */
-export function sfx(kind: 'good' | 'bad' | 'pop' | 'star' | 'whistle' | 'applause') {
+export function sfx(kind: 'good' | 'bad' | 'pop' | 'star' | 'whistle' | 'applause' | 'aww' | 'ding') {
   if (!ctx) return
   if (kind === 'applause') return applause()
+  if (kind === 'aww' || kind === 'ding') {
+    // aww: a soft little "oh..." of the crowd, two falling notes; ding: one bright bell for a score card
+    const t = ctx.currentTime
+    const parts: [number, number, number, number][] = kind === 'aww' ? [[523, 392, 0, 0.45], [440, 294, 0.42, 0.7]] : [[1320, 1320, 0, 0.5]]
+    for (const [f1, f2, at, d] of parts) {
+      const o = ctx.createOscillator()
+      const g = ctx.createGain()
+      o.type = kind === 'aww' ? 'triangle' : 'sine'
+      o.frequency.setValueAtTime(f1, t + at)
+      o.frequency.exponentialRampToValueAtTime(f2, t + at + d)
+      g.gain.setValueAtTime(0.0001, t + at)
+      g.gain.exponentialRampToValueAtTime(kind === 'aww' ? 0.1 : 0.12, t + at + 0.03)
+      g.gain.exponentialRampToValueAtTime(0.0001, t + at + d)
+      o.connect(g).connect(ctx.destination)
+      o.start(t + at)
+      o.stop(t + at + d + 0.05)
+    }
+    return
+  }
   if (kind === 'whistle') {
     const t = ctx.currentTime
     for (const [f, at, d] of [[880, 0, 0.35], [988, 0.4, 0.6]] as const) {

@@ -12,7 +12,7 @@ import type { StepDef } from './Section'
  * One word, two meanings: she hears the sentence and sees it with the word in colour,
  * then picks what the word MEANS here; every choice has its own picture and Turkish meaning.
  */
-function twoRounds(): Round[] {
+export function twoRounds(): Round[] {
   const choice = (s: TwoSide) => (
     <span className="mean-opt">
       <Pic k={s.pic || undefined} cls="mean-pic" icon={s.icon} />

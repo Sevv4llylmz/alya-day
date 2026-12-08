@@ -78,7 +78,7 @@ function doorRounds(): Round[] {
       } as Round
     })
 }
-const answerRounds = (): Round[] =>
+export const answerRounds = (): Round[] =>
   shuffle(QA).map((x, k) => ({
     key: 'qa' + k,
     ask: { voice: 'en', text: x.q.en },

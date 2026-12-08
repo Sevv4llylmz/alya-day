@@ -41,14 +41,14 @@ export const PRAISE = ['Great!', 'Super!', 'Well done!', 'Yes!', 'Perfect!'].map
 
 // ------------------------------------------------------------------ the town
 export type SectionId = 'cafe' | 'kitchen' | 'school' | 'questions' | 'twins' | 'diary' | 'gym'
-export const SECTIONS: { id: SectionId; n: number; en: string; tr: string; bg: string }[] = [
+export const SECTIONS: { id: SectionId; n: number; en: string; tr: string; bg: string; bgOld?: string }[] = [
   { id: 'cafe', n: 1, en: 'Lunchtime Café', tr: 'Öğle Yemeği Kafesi', bg: 'kafe' },
   { id: 'kitchen', n: 2, en: "Alya's Kitchen", tr: 'Alya’nın Mutfağı', bg: 'mutfak' },
   { id: 'school', n: 3, en: 'School Day', tr: 'Okul Günü', bg: 'sinif' },
   { id: 'questions', n: 4, en: 'Question Street', tr: 'Soru Sokağı', bg: 'soru-sokagi' },
   { id: 'twins', n: 5, en: 'Twin Words', tr: 'İkiz Kelimeler', bg: 'dedektif' },
   { id: 'diary', n: 6, en: 'Dear Diary', tr: 'Sevgili Günlük', bg: 'gunluk-oda' },
-  { id: 'gym', n: 7, en: 'Gym Show', tr: 'Jimnastik Gösterisi', bg: 'spor-salonu' },
+  { id: 'gym', n: 7, en: 'Gym Cup', tr: 'Jimnastik Yarışması', bg: 'yarisma-salonu', bgOld: 'spor-salonu' },
 ]
 export const T = {
   hello: L("Hello, Alya! Let's start your day!", 'Merhaba Alya! Hadi gününe başlayalım!'),
@@ -597,13 +597,25 @@ export const MOVES: Cmd[] = [
   C('run', 'Run!', 'Koş!', 'move/run'),
 ]
 export const GYM = {
-  coach: L('Coach says! Look and listen.', 'Koç ne diyor? Hareketlere bak ve dinle.'),
-  do: L('Listen to the coach. Find the move!', 'Koçu dinle. Doğru hareketi bul!'),
-  beam: L('Walk on the beam! Every right word is one step.', 'Denge aletinde yürü! Her doğru kelime bir adım.'),
-  trampoline: L('Jump on the trampoline! Catch the number.', 'Trambolinde zıpla! Söylenen sayıyı yakala.'),
-  ribbon: L('Ribbon dance! Catch the right food.', 'Kurdele dansı! Söylenen yemeği yakala.'),
-  rings: L('Hold the rings! Make the sentence.', 'Halkalara tutun! Cümleyi kur.'),
-  final: L('The judges are watching. Write the word!', 'Jüri izliyor! Kelimeyi dinle ve yaz.'),
+  warm: L('Warm up! Look and listen to the coach.', 'Isınma zamanı! Koçun hareketlerine bak ve dinle. Birazdan yarışma başlayacak.'),
+  floor: L('Floor event! Listen and find the move.', 'Yarışma başlıyor! Jüri seni izliyor. Koçu dinle ve doğru hareketi seç. İlk seferde doğru bilirsen jüri 10 puan verir, yanlış bilirsen 5 puan verir.'),
+  beam: L('Balance beam! Find the right word.', 'Denge aleti! Doğru kelimeyi seç, Alya düşmesin.'),
+  trampoline: L('Trampoline! Catch the number.', 'Trambolin! Söylenen sayıyı yakala. Jüri her sayıya puan verecek.'),
+  rings: L('Rings! Have or has?', 'Halkalar! Have mi, has mi? Doğru olanı seç.'),
+  ribbon: L('Ribbon dance! Listen and find the answer.', 'Kurdele dansı! Soruyu dinle ve doğru cevabı bul.'),
+  hoop: L('Hoop! One word, two meanings.', 'Çember! Kelime burada ne demek? Doğru resmi seç.'),
+  write: L('The judges are watching. Write the word!', 'Jüri izliyor! Kelimeyi dinle ve yaz.'),
+  awards: L("Medal time! Let's see your score.", 'Madalya zamanı! Hadi puanına bakalım.'),
+}
+/** what the judges say, and the three medals */
+export const JUDGE = {
+  ten: L('Ten points! Perfect!', 'On puan! Mükemmel!'),
+  five: L('Oh no! Five points.', 'Eyvah! Beş puan.'),
+}
+export const MEDALS = {
+  gold: L('Gold medal! You are the Gym Star!', 'Altın madalya! Jimnastik yıldızı sensin!'),
+  silver: L('Silver medal! Great job!', 'Gümüş madalya! Harika iş çıkardın!'),
+  bronze: L('Bronze medal! Well done!', 'Bronz madalya! Aferin sana!'),
 }
 export const GYM_SENTENCES: { en: string; tr: string; pic: string }[] = [
   { en: "I've got an apple.", tr: 'Bir elmam var.', pic: 'food/apple' },

@@ -1,53 +1,43 @@
-import { CATCH_FOOD, FOODS, GAPS, GYM, GYM_SENTENCES, GYM_WRITE, ME_GAPS, MOVES } from '../content'
+import { GAPS, GYM, GYM_WRITE, ME_GAPS, MOVES } from '../content'
 import { Deck } from '../components/Deck'
-import { Quiz, type Round } from '../components/Quiz'
-import { img, shuffle } from '../components/ui'
-import { Catch } from './games/Catch'
+import type { Round } from '../components/Quiz'
+import { shuffle } from '../components/ui'
 import { Juggle } from './games/Juggle'
-import { Train } from './games/Train'
 import { Write, wordItems } from './games/Write'
 import { Pic, gapRound, lineCard } from './common'
+import { haveRounds } from './Cafe'
+import { answerRounds } from './Questions'
+import { twoRounds } from './Twins'
+import { Awards, Judged, Stage } from './Competition'
 import type { StepDef } from './Section'
 
-/** the balance beam: Alya walks one step further with every right answer */
-function Beam({ step, total }: { step: number; total: number }) {
-  return (
-    <div className="beam-scene">
-      <img className="beam-alya" src={img('gym/beam')} alt="" draggable={false} style={{ left: 4 + (step / total) * 62 + '%' }} />
-      <img className="beam-img" src={img('gear/beam')} alt="" draggable={false} />
-      <span className="beam-flag">🏁</span>
-    </div>
-  )
-}
-
-const doRounds = (): Round[] =>
-  shuffle(MOVES).map((m) => ({
-    key: 'mv-' + m.id,
-    ask: { voice: 'en', text: m.line.en },
-    options: [m, ...shuffle(MOVES.filter((x) => x.id !== m.id)).slice(0, 3)].map((x) => ({ id: x.id, body: <Pic k={x.pic} cls="opt-pic" /> })),
-    answer: m.id,
-    say: { voice: 'en', text: m.line.en },
-    layout: 'pics',
-  }))
-
-function beamRounds(): Round[] {
-  const list = [...shuffle(GAPS).slice(0, 4), ...shuffle(ME_GAPS).slice(0, 3)]
-  return shuffle(list).map((g, k, a) => gapRound(g, { key: 'beam-' + g.key, visual: <Beam step={k} total={a.length} /> }))
-}
-
-const catchItems = FOODS.filter((f) => f.id !== 'sandwich').map((f) => ({
-  id: f.id,
-  node: (size: number) => <img src={img(f.pic)} alt={f.id} style={{ width: size * 1.25 }} draggable={false} />,
-  ask: CATCH_FOOD[f.id],
-  tr: f.tr,
-}))
+/*
+ * The final: a gymnastics competition. A warm-up with the coach, then five judged events on the mat,
+ * two judged games (trampoline, writing) and the medal ceremony with the total score.
+ */
+const floorRounds = (): Round[] =>
+  shuffle(MOVES)
+    .slice(0, 6)
+    .map((m) => ({
+      key: 'mv-' + m.id,
+      ask: { voice: 'en', text: m.line.en },
+      options: [m, ...shuffle(MOVES.filter((x) => x.id !== m.id)).slice(0, 3)].map((x) => ({ id: x.id, body: <Pic k={x.pic} cls="opt-pic" /> })),
+      answer: m.id,
+      say: { voice: 'en', text: m.line.en },
+      layout: 'pics',
+    }))
+const moveOf = (r: Round) => MOVES.find((m) => m.id === r.answer)?.pic ?? 'gym/star'
+const beamRounds = () => shuffle([...shuffle(GAPS).slice(0, 4), ...shuffle(ME_GAPS).slice(0, 2)]).map((g) => gapRound(g))
+const same = (k: string) => ({ idle: k, move: () => k })
 
 export const gymSteps: StepDef[] = [
-  { name: 'Coach says', line: GYM.coach, render: (done) => <Deck onDone={done} cards={MOVES.map((m) => lineCard(m.id, m.pic, m.line))} /> },
-  { name: 'Do it!', line: GYM.do, render: (done) => <Quiz rounds={doRounds()} onDone={done} /> },
-  { name: 'Balance beam', line: GYM.beam, render: (done) => <Quiz rounds={beamRounds()} onDone={done} /> },
-  { name: 'Trampoline', line: GYM.trampoline, render: (done) => <Juggle onDone={done} /> },
-  { name: 'Ribbon', line: GYM.ribbon, render: (done) => <Catch items={catchItems} onDone={done} /> },
-  { name: 'Rings', line: GYM.rings, render: (done) => <Train sentences={GYM_SENTENCES} onDone={done} count={5} /> },
-  { name: 'Judges', line: GYM.final, render: (done) => <Write items={wordItems(GYM_WRITE)} onDone={done} /> },
+  { name: 'Warm up', line: GYM.warm, render: (done) => <Deck onDone={done} cards={MOVES.map((m) => lineCard(m.id, m.pic, m.line))} /> },
+  { name: 'Floor', line: GYM.floor, render: (done) => <Stage event="floor" title="Floor · Yer" rounds={floorRounds()} pose={{ idle: 'gym/stand', move: moveOf }} onDone={done} /> },
+  { name: 'Beam', line: GYM.beam, render: (done) => <Stage event="beam" title="Beam · Denge" rounds={beamRounds()} pose={same('gym/beam')} onDone={done} /> },
+  { name: 'Trampoline', line: GYM.trampoline, render: (done) => <Judged event="trampoline"><Juggle onDone={done} /></Judged> },
+  { name: 'Rings', line: GYM.rings, render: (done) => <Stage event="rings" title="Rings · Halka" rounds={haveRounds().slice(0, 6)} pose={same('gym/rings')} onDone={done} /> },
+  { name: 'Ribbon', line: GYM.ribbon, render: (done) => <Stage event="ribbon" title="Ribbon · Kurdele" rounds={answerRounds().slice(0, 6)} pose={same('gym/ribbon')} onDone={done} /> },
+  { name: 'Hoop', line: GYM.hoop, render: (done) => <Stage event="hoop" title="Hoop · Çember" rounds={twoRounds().slice(0, 6)} pose={same('gym/hoop')} onDone={done} /> },
+  { name: 'Judges', line: GYM.write, render: (done) => <Judged event="write"><Write items={wordItems(GYM_WRITE)} onDone={done} /></Judged> },
+  { name: 'Medal', line: GYM.awards, render: (done) => <Awards onDone={done} /> },
 ]

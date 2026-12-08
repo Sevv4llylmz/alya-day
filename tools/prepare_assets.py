@@ -33,9 +33,12 @@ SHEETS = {
     'ders-simgeleri': ('subject', ['maths', 'english', 'turkish', 'life'], 4, 1),
     'alya-aktivite': ('after', ['tennis', 'volleyball', 'read', 'draw', 'tv', 'dinner'], 3, None),
     'teacher-koc': ('coach', ['go', 'clap', 'arms-up', 'card'], 4, None),
+    # the final competition: 3 judges x 3 faces (rows = judge, columns = calm, happy, sad) and Alya's new poses
+    'juri': ('judge', [f'{j}-{m}' for j in 'abc' for m in ('calm', 'happy', 'sad')], 3, 3),
+    'alya-yarisma': ('comp', ['oops', 'sad', 'yay'], 3, None),
 }
 HAZE = {'alya-jimnastik-kiyafet'}
-BGS = ['harita', 'kafe', 'mutfak', 'sinif', 'soru-sokagi', 'dedektif', 'gunluk-oda', 'spor-salonu']
+BGS = ['harita', 'kafe', 'mutfak', 'sinif', 'soru-sokagi', 'dedektif', 'gunluk-oda', 'spor-salonu', 'yarisma-salonu']
 SIZES = ROOT / 'src' / 'sprites.json'
 sizes = json.loads(SIZES.read_text()) if SIZES.exists() else {}
 
@@ -126,6 +129,9 @@ def main():
     for b in BGS:
         for o, size in (('yatay', (1600, 900)), ('dikey', (900, 1600))):
             p = find(f'{b}-{o}')
+            if not p and not find(f'{b}-yatay'):
+                print('background not drawn yet:', b)
+                break
             if p:
                 im = Image.open(p).convert('RGB')
             else:

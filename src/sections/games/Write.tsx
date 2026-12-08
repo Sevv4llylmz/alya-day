@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Check, MessageSquareText, RotateCcw, Turtle, Volume2 } from 'lucide-react'
 import { play, sfx } from '../../audio'
-import { right } from '../../game'
+import { oops, right } from '../../game'
 import { blankText, type Blank, type Voice, type Word } from '../../content'
 import { Foot, img, shuffle } from '../../components/ui'
 import { Board } from '../../write/Board'
@@ -72,7 +72,7 @@ export function Write({ items, onDone, count = 6 }: { items: WriteItem[]; onDone
           ) : (
             <>
               {state === 'check' && (
-                <button className="btn btn-orange self-btn" onClick={() => (sfx('pop'), setAttempt(attempt + 1), setState('write'))}>
+                <button className="btn btn-orange self-btn" onClick={() => (sfx('pop'), oops(), setAttempt(attempt + 1), setState('write'))}>
                   <RotateCcw size={26} /> Yanlış yazdım, tekrar yazacağım
                 </button>
               )}

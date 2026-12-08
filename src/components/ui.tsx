@@ -51,10 +51,12 @@ export function usePlaying() {
 }
 
 /** full-screen background picture of a place, softened so cards stay readable */
-export function Bg({ name, soft = true }: { name: string; soft?: boolean }) {
+export function Bg({ name, soft = true, also }: { name: string; soft?: boolean; also?: string }) {
   const portrait = usePortrait()
+  // "also": an older picture underneath, seen only while the new one has not been drawn yet
+  const url = `url(${bgUrl(name, portrait)})` + (also ? `, url(${bgUrl(also, portrait)})` : '')
   return (
-    <div className={'bg bg-' + name} style={{ backgroundImage: `url(${bgUrl(name, portrait)})` }}>
+    <div className={'bg bg-' + name} style={{ backgroundImage: url }}>
       {soft && <div className="bg-soft" />}
     </div>
   )

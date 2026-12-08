@@ -3,7 +3,8 @@ import { Map as MapIcon, Star, Ticket } from 'lucide-react'
 import { SECTIONS, T, type Line, type SectionId } from '../content'
 import { Bg, Header, Steps, img, useSaved } from '../components/ui'
 import { play, sfx, stop } from '../audio'
-import { ApplauseMeter, Reactions, TicketBadge } from '../components/Fun'
+import { Reactions, TicketBadge } from '../components/Fun'
+import { ScoreChip } from './Competition'
 import { getTickets } from '../game'
 
 export interface StepDef {
@@ -26,14 +27,15 @@ export function Section({ id, steps, back, finish }: { id: SectionId; steps: Ste
   }
   return (
     <div className="screen">
-      <Bg name={meta.bg} />
+      <Bg name={meta.bg} also={meta.bgOld} />
       <Header line={step.line} back={back} n={meta.n} title={`${meta.en} · ${meta.tr}`} />
       <div className="steps-row">
         <Steps names={steps.map((s) => s.name)} at={at} onPick={go} />
         <TicketBadge />
-        {id === 'gym' && <ApplauseMeter goal={36} />}
+        {id === 'gym' && <ScoreChip />}
       </div>
-      <Reactions />
+      {/* in the competition the judges and Alya on the mat react instead */}
+      {id !== 'gym' && <Reactions />}
       <div className="step-area" key={at}>
         {step.render(() => {
           if (at + 1 < steps.length) go(at + 1)

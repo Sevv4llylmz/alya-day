@@ -28,6 +28,7 @@ export function Reactions() {
   useEffect(
     () =>
       onGame((e) => {
+        if (e.kind === 'oops') return
         const k = Date.now()
         setR({ k, mood: e.kind === 'right' ? 'happy' : 'sad', burst: e.kind === 'right' && e.streak > 0 && e.streak % 3 === 0 })
         setTimeout(() => setR((x) => (x && x.k === k ? null : x)), 1500)

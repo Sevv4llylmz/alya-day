@@ -109,7 +109,7 @@ const wantCard: FlipCard = {
     { voice: 'tr', text: WANT.ex2.tr },
   ],
 }
-const haveRounds = (): Round[] =>
+export const haveRounds = (): Round[] =>
   shuffle(HAVES)
     .slice(0, 7)
     .map((h) => ({

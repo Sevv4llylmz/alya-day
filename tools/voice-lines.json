@@ -3045,51 +3045,59 @@
  },
  {
   "voice": "en",
-  "text": "Coach says! Look and listen."
+  "text": "Warm up! Look and listen to the coach."
  },
  {
   "voice": "tr",
-  "text": "Koç ne diyor? Hareketlere bak ve dinle."
+  "text": "Isınma zamanı! Koçun hareketlerine bak ve dinle. Birazdan yarışma başlayacak."
  },
  {
   "voice": "en",
-  "text": "Listen to the coach. Find the move!"
+  "text": "Floor event! Listen and find the move."
  },
  {
   "voice": "tr",
-  "text": "Koçu dinle. Doğru hareketi bul!"
+  "text": "Yarışma başlıyor! Jüri seni izliyor. Koçu dinle ve doğru hareketi seç. İlk seferde doğru bilirsen jüri 10 puan verir, yanlış bilirsen 5 puan verir."
  },
  {
   "voice": "en",
-  "text": "Walk on the beam! Every right word is one step."
+  "text": "Balance beam! Find the right word."
  },
  {
   "voice": "tr",
-  "text": "Denge aletinde yürü! Her doğru kelime bir adım."
+  "text": "Denge aleti! Doğru kelimeyi seç, Alya düşmesin."
  },
  {
   "voice": "en",
-  "text": "Jump on the trampoline! Catch the number."
+  "text": "Trampoline! Catch the number."
  },
  {
   "voice": "tr",
-  "text": "Trambolinde zıpla! Söylenen sayıyı yakala."
+  "text": "Trambolin! Söylenen sayıyı yakala. Jüri her sayıya puan verecek."
  },
  {
   "voice": "en",
-  "text": "Ribbon dance! Catch the right food."
+  "text": "Rings! Have or has?"
  },
  {
   "voice": "tr",
-  "text": "Kurdele dansı! Söylenen yemeği yakala."
+  "text": "Halkalar! Have mi, has mi? Doğru olanı seç."
  },
  {
   "voice": "en",
-  "text": "Hold the rings! Make the sentence."
+  "text": "Ribbon dance! Listen and find the answer."
  },
  {
   "voice": "tr",
-  "text": "Halkalara tutun! Cümleyi kur."
+  "text": "Kurdele dansı! Soruyu dinle ve doğru cevabı bul."
+ },
+ {
+  "voice": "en",
+  "text": "Hoop! One word, two meanings."
+ },
+ {
+  "voice": "tr",
+  "text": "Çember! Kelime burada ne demek? Doğru resmi seç."
  },
  {
   "voice": "en",
@@ -3098,6 +3106,54 @@
  {
   "voice": "tr",
   "text": "Jüri izliyor! Kelimeyi dinle ve yaz."
+ },
+ {
+  "voice": "en",
+  "text": "Medal time! Let's see your score."
+ },
+ {
+  "voice": "tr",
+  "text": "Madalya zamanı! Hadi puanına bakalım."
+ },
+ {
+  "voice": "en",
+  "text": "Ten points! Perfect!"
+ },
+ {
+  "voice": "tr",
+  "text": "On puan! Mükemmel!"
+ },
+ {
+  "voice": "en",
+  "text": "Oh no! Five points."
+ },
+ {
+  "voice": "tr",
+  "text": "Eyvah! Beş puan."
+ },
+ {
+  "voice": "en",
+  "text": "Gold medal! You are the Gym Star!"
+ },
+ {
+  "voice": "tr",
+  "text": "Altın madalya! Jimnastik yıldızı sensin!"
+ },
+ {
+  "voice": "en",
+  "text": "Silver medal! Great job!"
+ },
+ {
+  "voice": "tr",
+  "text": "Gümüş madalya! Harika iş çıkardın!"
+ },
+ {
+  "voice": "en",
+  "text": "Bronze medal! Well done!"
+ },
+ {
+  "voice": "tr",
+  "text": "Bronz madalya! Aferin sana!"
  },
  {
   "voice": "en",

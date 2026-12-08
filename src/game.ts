@@ -6,7 +6,7 @@
 import { play, sfx } from './audio'
 import { PRAISE } from './content'
 
-type Ev = { kind: 'right' | 'wrong'; streak: number; tickets: number }
+type Ev = { kind: 'right' | 'wrong' | 'oops'; streak: number; tickets: number }
 const KEY = 'day1:tickets'
 let tickets = (() => {
   try {
@@ -20,7 +20,7 @@ const subs = new Set<(e: Ev) => void>()
 export const onGame = (f: (e: Ev) => void) => (subs.add(f), () => void subs.delete(f))
 export const getTickets = () => tickets
 
-export function right(opts: { quiet?: boolean } = {}) {
+export function right(opts: { quiet?: boolean; cheer?: boolean } = {}) {
   tickets++
   streak++
   try {
@@ -30,8 +30,13 @@ export function right(opts: { quiet?: boolean } = {}) {
   }
   if (!opts.quiet) sfx('good')
   // every third right answer in a row: fireworks and a cheer (after the answer's own sound)
-  if (streak % 3 === 0) setTimeout(() => (sfx('star'), play('en', PRAISE[(streak / 3) % PRAISE.length])), 1300)
+  if (streak % 3 === 0 && opts.cheer !== false) setTimeout(() => (sfx('star'), play('en', PRAISE[(streak / 3) % PRAISE.length])), 1300)
   subs.forEach((f) => f({ kind: 'right', streak, tickets }))
+}
+/** she says herself that she got it wrong (writing): no buzzer, but it counts as a miss */
+export function oops() {
+  streak = 0
+  subs.forEach((f) => f({ kind: 'oops', streak, tickets }))
 }
 export function wrong() {
   streak = 0
