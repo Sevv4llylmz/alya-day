@@ -8,7 +8,22 @@ export interface Line {
   tr: string
 }
 const registry = new Map<string, { voice: Voice; text: string }>()
-export const reg = (voice: Voice, text: string) => (registry.set(`${voice}|${text}`, { voice, text }), text)
+/**
+ * English words inside a Turkish line are wrapped in invisible isolate marks (U+2068 … U+2069):
+ * on screen nothing shows, but the Turkish voice reads only the Turkish parts and the English parts
+ * are read by the English voice (so "Tuesday" is never said the Turkish way).
+ */
+export const E = (en: string) => '\u2068' + en + '\u2069'
+export const segments = (text: string): { voice: Voice; text: string }[] =>
+  text
+    .split(/(\u2068[^\u2069]*\u2069)/)
+    .map((p) => (p.startsWith('\u2068') ? { voice: 'en' as Voice, text: p.slice(1, -1).trim() } : { voice: 'tr' as Voice, text: p.replace(/^[\s:.,;!?…-]+|[\s:;,-]+$/g, '').trim() }))
+    .filter((x) => /[\p{L}\d]/u.test(x.text))
+export const reg = (voice: Voice, text: string) => {
+  if (voice === 'tr' && text.includes('\u2068')) segments(text).forEach((g) => registry.set(`${g.voice}|${g.text}`, g))
+  else registry.set(`${voice}|${text}`, { voice, text })
+  return text
+}
 export const allLines = () => [...registry.values()]
 /** teacher line: English, then Turkish */
 export const L = (en: string, tr: string): Line => (reg('en', en), reg('tr', tr), { en, tr })
@@ -48,8 +63,8 @@ export const GT = {
   balloons: L('Listen. Pop the letters in the right order!', 'Kelimeyi dinle. Harf balonlarını doğru sırayla patlat!'),
   memory: L('Open two curtains. Find the pairs!', 'İki perde aç. Resimle kelimeyi eşleştir!'),
   train: L('Make the sentence. Fill the train!', 'Kelimeleri vagonlara koy ve cümleyi kur. Doğru olursa tren hareket eder!'),
-  write: L('Listen and write the word.', 'Kelimeyi dinle ve kutulara yaz. Sonra Check düğmesine bas ve doğrusuyla karşılaştır.'),
-  writeBlank: L('Listen and write the missing word.', 'Cümleyi dinle. Eksik kelimeyi kutulara yaz, sonra Check düğmesine bas.'),
+  write: L('Listen and write the word.', `Kelimeyi dinle ve kutulara yaz. Sonra ${E('Check')} düğmesine bas ve doğrusuyla karşılaştır.`),
+  writeBlank: L('Listen and write the missing word.', `Cümleyi dinle. Eksik kelimeyi kutulara yaz, sonra ${E('Check')} düğmesine bas.`),
 }
 
 // ------------------------------------------------------------------ 1 Lunchtime Café: food, I've got, have / has
@@ -74,6 +89,8 @@ export const FOODS: Food[] = [
 ]
 export const DRINKS: Food[] = [F('milk', 'milk', 'süt', '', 'obj/milk'), F('juice', 'orange juice', 'portakal suyu', '', 'obj/juice'), F('cheese', 'cheese', 'peynir', '', 'obj/cheese')]
 export const ALL_FOOD = [...FOODS, ...DRINKS]
+/** a new word for her: want */
+export const WANT = { ...word('want', 'istemek'), ex: A('I want pizza.', 'Pizza istiyorum.'), ex2: A("I don't want peas.", 'Bezelye istemiyorum.') }
 export const foodById = (id: string) => ALL_FOOD.find((f) => f.id === id)!
 /** "a banana", "an apple", "pizza" */
 export const withArt = (f: Food) => (f.art ? f.art + ' ' : '') + f.w
@@ -105,9 +122,9 @@ export const LUNCHES: Lunch[] = [
 export const GOT = {
   got: A("I've got a sandwich and an apple.", 'Bir sandviçim ve bir elmam var.'),
   havent: A("I haven't got a banana.", 'Muzum yok.'),
-  rule1: L("I've got means: I have it.", 'I’ve got: bende var, sahibim demek.'),
-  rule2: L("I haven't got means: I don't have it.", 'I haven’t got: bende yok demek.'),
 }
+/** the chart: I've got ✓ / I haven't got ✗ */
+export const GOT_CHART = { yes: reg('tr', 'bende var'), no: reg('tr', 'bende yok'), got: reg('alya', "I've got"), havent: reg('alya', "I haven't got") }
 
 /** have / has: built on the rule she knows (he, she, it → is → has) */
 export interface HaveCard {
@@ -129,15 +146,26 @@ export const HAVES: HaveCard[] = [
   H('scene/they', 'They', 'have', 'a ball', 'Onların bir topu var.'),
   H('alya/you', 'You', 'have', 'pink glasses', 'Senin pembe gözlüğün var.'),
 ]
-export const HAVE_RULE = L('I, you, we, they have. He, she, it has.', 'I, you, we, they ile have. He, she, it ile has. Tıpkı is gibi: he is, he has!')
+/** the have / has chart: every pronoun on its own line, an arrow to its verb */
+export const PRONOUNS: { w: string; tr: string; verb: 'have' | 'has' }[] = [
+  { w: 'I', tr: 'ben', verb: 'have' },
+  { w: 'you', tr: 'sen, siz', verb: 'have' },
+  { w: 'we', tr: 'biz', verb: 'have' },
+  { w: 'they', tr: 'onlar', verb: 'have' },
+  { w: 'he', tr: 'o (erkek)', verb: 'has' },
+  { w: 'she', tr: 'o (kız)', verb: 'has' },
+  { w: 'it', tr: 'o (eşya, hayvan)', verb: 'has' },
+]
+PRONOUNS.forEach((p) => (reg('en', `${p.w === 'I' ? 'I' : p.w[0].toUpperCase() + p.w.slice(1)} ${p.verb}.`), reg('tr', p.tr)))
+export const HAVE_TIP = { is: reg('en', 'he is, he has'), tr: reg('tr', 'is alan kelimeler has alır') }
 
 export const CAFE = {
   foods: L('Lunchtime! Look and listen. Tap the card.', 'Öğle yemeği zamanı! Yemeklere bak ve dinle. Karta dokunursan Türkçesi çıkar.'),
   memory: L('Open two curtains. Find the food and its name!', 'İki perde aç. Yemeği ve adını eşleştir!'),
   catch: L('Move the tray. Catch the right food!', 'Tepsiyi kaydır. Sadece söylenen yemeği yakala!'),
-  got: L("Look at the tray. I've got … I haven't got …", 'Tepsiye bak. I’ve got: bende var. I haven’t got: bende yok.'),
-  have: L('I have, she has. Look and choose!', 'Have mi has mı? He, she, it ile has. Diğerleri ile have.'),
-  haveCards: L('Look at the friends. Have or has?', 'Arkadaşlara bak. Kimde ne var? Have ve has nerede kullanılıyor?'),
+  got: L("Look at the tray. I've got … I haven't got …", `Tepsiye bak. ${E("I've got")}: bende var. ${E("I haven't got")}: bende yok.`),
+  have: L('I have, she has. Look and choose!', `${E('have')} mi, ${E('has')} mı? Tabloyu hatırla ve seç.`),
+  haveCards: L('Look at the chart. Have or has?', `Tabloya bak. Hangi kelimeden sonra ${E('have')}, hangisinden sonra ${E('has')} geliyor?`),
 }
 export const CATCH_FOOD = Object.fromEntries(FOODS.map((f) => [f.id, L(`Catch the ${f.id === 'sandwich' ? 'sandwiches' : f.id === 'peas' || f.id === 'carrots' ? f.id : f.id + 's'}!`, `${cap(f.tr)} yakala!`)])) as Record<string, Line>
 
@@ -168,9 +196,9 @@ const S = (pic: string, who: StoryFrame['who'], en: string, tr: string): StoryFr
 export const STORY: StoryFrame[] = [
   S('alya/please', 'alya', 'Pizza, please.', 'Pizza lütfen.'),
   S('cook/sorry', 'cook', "Sorry, we haven't got pizza.", 'Üzgünüm, pizzamız yok.'),
-  S('cook/think', 'alya', 'OK. Sausages and peas, please.', 'Tamam. Sosis ve bezelye lütfen.'),
+  S('alya/please', 'alya', 'OK. Sausages and peas, please.', 'Tamam. Sosis ve bezelye lütfen.'),
   S('cook/here', 'cook', 'Here you are.', 'Buyurun.'),
-  S('alya/got', 'alya', 'Thank you.', 'Teşekkür ederim.'),
+  S('alya/tray', 'alya', 'Thank you.', 'Teşekkür ederim.'),
   S('cook/pizza', 'cook', 'Look! A new pizza!', 'Bakın! Yeni bir pizza!'),
   S('friend/leo-pizza', 'friend', 'What have you got?', 'Sende ne var?'),
   S('alya/milk', 'alya', "I've got sausages and peas. And milk!", 'Bende sosis ve bezelye var. Bir de süt!'),
@@ -181,7 +209,7 @@ export const SAY_WHAT: { pic: string; ask: Line; answer: string; options: string
   { pic: 'alya/please', ask: L('You want pizza. What do you say?', 'Pizza istiyorsun. Ne dersin?'), answer: 'Pizza, please.', options: ['Pizza, please.', 'Thank you.', "No, we haven't."], tr: 'Pizza lütfen.' },
   { pic: 'cook/sorry', ask: L("There's no pizza. What does the cook say?", 'Pizza kalmamış. Aşçı ne der?'), answer: "Sorry, we haven't got pizza.", options: ["Sorry, we haven't got pizza.", 'Here you are.', "I've got pizza."], tr: 'Üzgünüm, pizzamız yok.' },
   { pic: 'friend/leo-pizza', ask: L('Ask Leo about his lunch.', 'Leo’ya öğle yemeğini sor.'), answer: 'What have you got?', options: ['What have you got?', 'Where is it?', 'How old are you?'], tr: 'Sende ne var?' },
-  { pic: 'cook/think', ask: L('Ask: is there cheese in the kitchen?', 'Sor: mutfakta peynir var mı?'), answer: 'Have we got any cheese?', options: ['Have we got any cheese?', "I've got cheese.", 'Whose cheese is it?'], tr: 'Hiç peynirimiz var mı?' },
+  { pic: 'kit/fridge', ask: L('Ask: is there cheese in the kitchen?', 'Sor: mutfakta peynir var mı?'), answer: 'Have we got any cheese?', options: ['Have we got any cheese?', "I've got cheese.", 'Whose cheese is it?'], tr: 'Hiç peynirimiz var mı?' },
 ]
 SAY_WHAT.forEach((s) => s.options.forEach((o) => reg('alya', o)))
 export const KITCHEN_SENTENCES: { en: string; tr: string; pic: string }[] = [
@@ -212,8 +240,8 @@ export const KITCHEN_BLANKS: Blank[] = [
   B('Thank', 'you', '.', 'Teşekkür ederim.', 'alya/got'),
 ]
 export const KT = {
-  fridge: L('Open the fridge. Have we got any…?', 'Buzdolabına bak. Have we got any…? = Hiç … var mı?'),
-  ask: L('Look in the fridge. Yes, we have, or no, we haven’t?', 'Buzdolabına bak. Varsa Yes, we have. Yoksa No, we haven’t.'),
+  fridge: L('Open the fridge. Have we got any…?', 'Buzdolabını aç. İçinde ne var, ne yok? Dinle ve oku.'),
+  ask: L('Look in the fridge. Yes, we have, or no, we haven’t?', `Buzdolabına bak. Varsa ${E('Yes, we have.')} Yoksa ${E("No, we haven't.")}`),
   story: L('Pizza time! Listen to the story.', 'Pizza zamanı! Hikâyeyi dinle. Karta dokunursan Türkçesi çıkar.'),
   say: L('What do you say?', 'Ne dersin? Doğru cümleyi seç.'),
 }
@@ -252,7 +280,8 @@ export const SUBJECTS: (Word & { id: string; icon: string })[] = [
   { id: 'turkish', icon: '📖', ...word('Turkish', 'Türkçe') },
   { id: 'life', icon: '🌱', ...word('Life Studies', 'hayat bilgisi') },
 ]
-export const DAYS: Word[] = [word('Monday', 'pazartesi'), word('Tuesday', 'salı'), word('Wednesday', 'çarşamba'), word('Thursday', 'perşembe'), word('Friday', 'cuma')]
+export const DAYS: Word[] = [word('Monday', 'pazartesi'), word('Tuesday', 'salı'), word('Wednesday', 'çarşamba'), word('Thursday', 'perşembe'), word('Friday', 'cuma'), word('Saturday', 'cumartesi'), word('Sunday', 'pazar')]
+export const SCHOOL_DAYS = DAYS.slice(0, 5)
 /** a little timetable: two lessons a day */
 export const TIMETABLE: Record<string, [string, string]> = {
   Monday: ['turkish', 'maths'],
@@ -273,19 +302,21 @@ export interface Talk {
   q: Line
   yes: Line
   no: Line
+  /** what happens in the picture, so she knows which question fits */
+  scene: Line
 }
 export const TALK: Talk[] = [
-  { id: 'ill', pic: 'health/ill', q: L('Are you ill?', 'Hasta mısın?'), yes: A('Yes, I am.', 'Evet, hastayım.'), no: A("No, I'm not.", 'Hayır, değilim.') },
-  { id: 'better', pic: 'health/better', q: L('Are you better now?', 'İyileştin mi?'), yes: A('Yes, I am. Thank you!', 'Evet, iyileştim. Teşekkürler!'), no: A("No, I'm not.", 'Hayır, iyileşmedim.') },
-  { id: 'ok', pic: 'health/ok', q: L('Are you OK?', 'İyi misin?'), yes: A("Yes, I'm OK.", 'Evet, iyiyim.'), no: A("No, I'm not.", 'Hayır, iyi değilim.') },
-  { id: 'play', pic: 'health/play', q: A("Let's play a game!", 'Hadi oyun oynayalım!'), yes: A('Yes, OK!', 'Evet, tamam!'), no: A('No, thank you.', 'Hayır, teşekkürler.') },
+  { id: 'ill', pic: 'health/ill', q: L('Are you ill?', 'Hasta mısın?'), yes: A('Yes, I am.', 'Evet, hastayım.'), no: A("No, I'm not.", 'Hayır, değilim.'), scene: L('Your friend is in bed. She has got a cold. What do you ask?', 'Arkadaşın yatakta, nezle olmuş. Ne sorarsın?') },
+  { id: 'better', pic: 'health/better', q: L('Are you better now?', 'İyileştin mi?'), yes: A('Yes, I am. Thank you!', 'Evet, iyileştim. Teşekkürler!'), no: A("No, I'm not.", 'Hayır, iyileşmedim.'), scene: L('Yesterday she was ill. Today she is at school again. What do you ask?', 'Dün hastaydı. Bugün yine okulda. Ne sorarsın?') },
+  { id: 'ok', pic: 'health/ok', q: L('Are you OK?', 'İyi misin?'), yes: A("Yes, I'm OK.", 'Evet, iyiyim.'), no: A("No, I'm not.", 'Hayır, iyi değilim.'), scene: L('Oh no! She falls down. What do you ask?', 'Eyvah! Düştü. Ne sorarsın?') },
+  { id: 'play', pic: 'health/play', q: A("Let's play a game!", 'Hadi oyun oynayalım!'), yes: A('Yes, OK!', 'Evet, tamam!'), no: A('No, thank you.', 'Hayır, teşekkürler.'), scene: L('You have got a new game. What do you say to your friend?', 'Yeni bir oyunun var. Arkadaşına ne dersin?') },
 ]
 export const ST = {
   cmds: L('Teacher says! Look and listen.', 'Öğretmen ne diyor? Bak ve dinle. Bunları okulda çok duyacaksın.'),
   do: L('Listen. What does Alya do?', 'Dinle. Alya ne yapmalı? Doğru resmi bul.'),
   tasks: L('Read the book: what do you do?', 'Kitaptaki yönergeler. Ne yapacağını anla.'),
-  lessons: L('Lessons and days. Tap the cards.', 'Dersler ve günler. Kartlara dokun. Tuesday ve Thursday’e dikkat!'),
-  timetable: L("Look at the timetable. What's the next lesson?", 'Ders programına bak. Sıradaki ders hangisi?'),
+  lessons: L('Lessons and days. Tap the cards.', 'Dersler ve haftanın yedi günü. Kartlara dokun. Salı ile perşembeye dikkat!'),
+  timetable: L("Look at the timetable. What's the next lesson?", 'Ders programına bak. İkinci satırdaki resim sıradaki dersi gösteriyor. Hangisi?'),
   friends: L('Your friends ask you. Look and answer!', 'Arkadaşların sana soruyor. Resme bak ve cevap ver!'),
 }
 
@@ -301,7 +332,7 @@ export interface QWord {
   q: Line
   a: Line
 }
-const Q = (id: string, w: string, tr: string, icon: string, colour: string, hook: string, q: [string, string], a: [string, string]): QWord => (reg('en', w), reg('slow', w), reg('tr', tr), reg('tr', hook), { id, w, tr, icon, colour, hook, q: L(...q), a: A(...a) })
+const Q = (id: string, w: string, tr: string, icon: string, colour: string, hook: string, q: [string, string], a: [string, string]): QWord => (reg('en', w), reg('slow', w), reg('tr', tr), { id, w, tr, icon, colour, hook, q: L(...q), a: A(...a) })
 export const QWORDS: QWord[] = [
   Q('who', 'Who', 'kim', '👧', '#e0484f', 'Who kişiyi sorar. Cevap bir isimdir.', ['Who is she?', 'O kim?'], ['She is Mia.', 'O Mia.']),
   Q('whose', 'Whose', 'kimin', '🎒', '#f08a3c', 'Whose, who’ya s eklenmiş gibi: kimin? Cevap: mine, yours, Leo’s.', ['Whose bag is it?', 'Bu çanta kimin?'], ["It's mine.", 'Benim.']),
@@ -333,7 +364,7 @@ export const DOOR_ANSWERS: { a: Line; q: string }[] = [
 /** question → pick the answer */
 export const QA: { q: Line; answer: string; wrong: [string, string]; tr: string }[] = [
   { q: L('Where is my bag?', 'Çantam nerede?'), answer: "It's on the chair.", wrong: ["It's Leo's.", "It's lilac."], tr: 'Sandalyenin üstünde.' },
-  { q: L('Who is your teacher?', 'Öğretmenin kim?'), answer: 'Miss Lale.', wrong: ['On Monday.', 'In the classroom.'], tr: 'Lale öğretmen.' },
+  { q: L('Who is your teacher?', 'Öğretmenin kim?'), answer: 'Miss Şevval.', wrong: ['On Monday.', 'In the classroom.'], tr: 'Şevval öğretmen.' },
   { q: L('Whose pencil is it?', 'Bu kalem kimin?'), answer: "It's mine.", wrong: ["It's yellow.", "It's a pencil."], tr: 'Benim.' },
   { q: L('When is English?', 'İngilizce ne zaman?'), answer: 'On Tuesday.', wrong: ['In the bag.', 'My teacher.'], tr: 'Salı günü.' },
   { q: L('What have you got?', 'Sende ne var?'), answer: "I've got an apple.", wrong: ["I'm seven.", 'On Friday.'], tr: 'Bende bir elma var.' },
@@ -352,21 +383,39 @@ export const QT = {
 }
 
 // ------------------------------------------------------------------ 5 Twin Words
+export interface TwinCol {
+  /** the word; the letters in [brackets] are the ones that make it different */
+  mark: string
+  w: string
+  tr: string
+  icon: string
+  /** a tiny English example, spoken in English */
+  ex?: string
+}
 export interface Twin {
   id: string
+  cols: TwinCol[]
+  /** short Turkish points, one per line (English bits marked with E) */
+  notes: string[]
+  week?: boolean
   words: Word[]
-  hint: string
 }
-const Tw = (id: string, words: [string, string][], hint: string): Twin => (reg('tr', hint), { id, words: words.map(([w, tr]) => word(w, tr)), hint })
+const Tc = (mark: string, tr: string, icon: string, ex?: string): TwinCol => {
+  const w = mark.replace(/[[\]]/g, '')
+  word(w, tr)
+  if (ex) reg('en', ex)
+  return { mark, w, tr, icon, ex }
+}
+const Tw = (id: string, cols: TwinCol[], notes: string[], week = false): Twin => (notes.forEach((n) => reg('tr', n)), { id, cols, notes, week, words: cols.map((c) => ({ w: c.w, tr: c.tr })) })
 export const TWINS: Twin[] = [
-  Tw('a', [['a', 'bir'], ['an', 'bir (a, e, i, o, u önünde)'], ['and', 've']], 'a banana, an apple: an sesli harften önce gelir. and ise ve demek: a banana and an apple.'),
-  Tw('days', [['Tuesday', 'salı'], ['Thursday', 'perşembe']], 'Tuesday Tu ile başlar: salı. Thursday Th ile başlar: perşembe. Haftada önce Tu, sonra Th gelir.'),
-  Tw('angry', [['hungry', 'aç'], ['angry', 'kızgın']], 'hungry’de h var: hamburger yemek istiyorum! angry kızgın.'),
-  Tw('thirty', [['thirsty', 'susamış'], ['thirty', 'otuz']], 'thirsty’de s var: su içmek istiyorum! thirty otuz sayısı.'),
-  Tw('kitchen', [['kitchen', 'mutfak'], ['chicken', 'tavuk']], 'kitchen k ile başlar: mutfak. chicken ch ile başlar: tavuk. Tavuk mutfakta pişer!'),
-  Tw('four', [['four', 'dört'], ['for', 'için'], ['forty', 'kırk']], 'four dört, for için. forty kırk: forty’de u yok!'),
-  Tw('two', [['two', 'iki'], ['too', 'de, da'], ['to', '-e, -a']], 'two iki, too de-da (Me too!), to bir yere doğru.'),
-  Tw('this', [['this', 'bu'], ['these', 'bunlar'], ['that', 'şu'], ['those', 'şunlar']], 'Yakında this ve these. Uzakta that ve those. Tek ise this, that; çok ise these, those.'),
+  Tw('a', [Tc('a', 'bir', '🍌', 'a banana'), Tc('a[n]', 'bir', '🍎', 'an apple'), Tc('a[nd]', 've', '➕', 'a banana and an apple')], [`${E('an')}: a, e, i, o, u harflerinden önce gelir.`, `${E('and')}: iki şeyi birleştirir.`]),
+  Tw('days', [Tc('T[ue]sday', 'salı', '2'), Tc('T[hur]sday', 'perşembe', '4')], [`${E('Tuesday')}: haftanın ikinci günü.`, `${E('Thursday')}: haftanın dördüncü günü.`], true),
+  Tw('angry', [Tc('[h]ungry', 'aç', '🍔'), Tc('angry', 'kızgın', '😠')], [`${E('hungry')} kelimesinin başında h harfi var.`]),
+  Tw('thirty', [Tc('thir[s]ty', 'susamış', '🥤'), Tc('thirty', 'otuz', '30')], [`${E('thirsty')} kelimesinde fazladan s harfi var.`]),
+  Tw('kitchen', [Tc('[k]it[ch]en', 'mutfak', '🍳'), Tc('[ch]i[ck]en', 'tavuk', '🍗')], ['İki kelimede de aynı harfler var, yerleri farklı.']),
+  Tw('four', [Tc('fo[u]r', 'dört', '4'), Tc('for', 'için', '🎁', 'for you'), Tc('for[ty]', 'kırk', '40')], [`${E('forty')} kelimesinde u harfi yok.`]),
+  Tw('two', [Tc('t[w]o', 'iki', '2'), Tc('t[oo]', 'de, da', '🙋', 'Me too!'), Tc('to', 'bir yere doğru', '➡️', 'to the gym')], ['Üçü de aynı okunur, anlamları farklı.']),
+  Tw('this', [Tc('th[is]', 'bu', '👇'), Tc('th[ese]', 'bunlar', '👇👇'), Tc('th[at]', 'şu', '👉'), Tc('th[ose]', 'şunlar', '👉👉')], ['Yakındaki şeyler: bu, bunlar.', 'Uzaktaki şeyler: şu, şunlar.']),
 ]
 /** fill the gap with the right twin */
 export interface Gap {
@@ -403,21 +452,23 @@ export const TUE_THU = DAYS.filter((d) => d.w === 'Tuesday' || d.w === 'Thursday
 /** I / me / my / mine and you / your / yours */
 export interface MeCard {
   w: string
-  rule: string
+  tr: string
+  /** when to use it: plain Turkish, no English inside */
+  when: string
   ex: Line
   pic: string
 }
-const M = (w: string, rule: string, en: string, tr: string, pic: string): MeCard => (reg('en', w), reg('tr', rule), { w, rule, ex: A(en, tr), pic })
+const M = (w: string, tr: string, when: string, en: string, extr: string, pic: string): MeCard => (reg('en', w), reg('tr', tr), reg('tr', when), { w, tr, when, ex: A(en, extr), pic })
 export const ME: MeCard[] = [
-  M('I', 'I cümlenin başında, işi yapan benim: I am Alya.', 'I am Alya.', 'Ben Alya’yım.', 'alya/i'),
-  M('me', 'me bana, beni demek: Look at me! Bana bak!', 'Look at me!', 'Bana bak!', 'alya/wave'),
-  M('my', 'my yanında bir eşya ister: my bag, my glasses.', 'This is my bag.', 'Bu benim çantam.', 'alya/my-glasses'),
-  M('mine', 'mine yalnız durur, yanında eşya yok: It’s mine!', "The bag is mine.", 'Çanta benim.', 'alya/hands'),
+  M('I', 'ben', 'Cümlenin başında durur. İşi yapan benim.', 'I am Alya.', 'Ben Alya’yım.', 'alya/i'),
+  M('me', 'beni, bana', 'Bir işten sonra gelir: bak, dinle, ver.', 'Look at me!', 'Bana bak!', 'alya/wave'),
+  M('my', 'benim', 'Hemen yanında bir eşya olur.', 'This is my bag.', 'Bu benim çantam.', 'alya/my-glasses'),
+  M('mine', 'benimki', 'Tek başına durur. Yanında eşya olmaz.', 'The bag is mine.', 'Çanta benim.', 'alya/got'),
 ]
 export const YOU: MeCard[] = [
-  M('you', 'you sen: You are my friend.', 'You are my friend.', 'Sen benim arkadaşımsın.', 'alya/you'),
-  M('your', 'your yanında bir eşya ister: your bag.', 'Is this your bag?', 'Bu senin çantan mı?', 'alya/you'),
-  M('yours', 'yours yalnız durur: It’s yours!', "It's yours.", 'Senin.', 'alya/you'),
+  M('you', 'sen, siz', 'Sana ya da size konuşurken.', 'You are my friend.', 'Sen benim arkadaşımsın.', 'alya/you'),
+  M('your', 'senin', 'Hemen yanında bir eşya olur.', 'Is this your bag?', 'Bu senin çantan mı?', 'alya/you'),
+  M('yours', 'seninki', 'Tek başına durur. Yanında eşya olmaz.', "It's yours.", 'Senin.', 'alya/you'),
 ]
 export const ME_GAPS: Gap[] = [
   G('m1', '', 'I', 'am seven.', ['I', 'me', 'my', 'mine'], 'Ben yedi yaşındayım.', 'alya/i'),
@@ -433,29 +484,38 @@ export const ME_GAPS: Gap[] = [
 /** one word, two meanings: pick the picture for the sentence */
 export interface TwoWay {
   w: string
-  a: { line: Line; pic: string; icon?: string }
-  b: { line: Line; pic: string; icon?: string }
+  a: TwoSide
+  b: TwoSide
 }
-const TwW = (w: string, a: [string, string, string, string?], b: [string, string, string, string?]): TwoWay => ({
-  w,
-  a: { line: L(a[0], a[1]), pic: a[2], icon: a[3] },
-  b: { line: L(b[0], b[1]), pic: b[2], icon: b[3] },
-})
+export interface TwoSide {
+  line: Line
+  pic: string
+  icon?: string
+  /** what the word means in this sentence, in Turkish */
+  mean: string
+}
+// 'Sıra sende. (sıra)': the word in brackets is the meaning, shown on its own
+const side = (x: [string, string, string, string?]): TwoSide => {
+  const [, tr, mean] = x[1].match(/^(.*?)\s*\((.+)\)$/)!
+  reg('tr', mean)
+  return { line: L(x[0], tr), pic: x[2], icon: x[3], mean }
+}
+const TwW = (w: string, a: [string, string, string, string?], b: [string, string, string, string?]): TwoWay => ({ w, a: side(a), b: side(b) })
 export const TWO_WAYS: TwoWay[] = [
   TwW('you', ['You are my friend.', 'Sen benim arkadaşımsın. (sen)', 'alya/you'], ['You are my friends.', 'Siz benim arkadaşlarımsınız. (siz)', 'scene/you-all']),
   TwW('orange', ["I've got an orange.", 'Bir portakalım var. (portakal)', 'obj/orange'], ['The ball is orange.', 'Top turuncu. (turuncu)', 'obj/orange-ball']),
   TwW('glasses', ['My glasses are pink.', 'Gözlüğüm pembe. (gözlük)', 'obj/glasses'], ['Two glasses, please.', 'İki bardak lütfen. (bardak)', 'obj/two-glasses']),
   TwW('ring', ['Look at my ring!', 'Yüzüğüme bak! (yüzük)', 'obj/ring'], ['Hold the rings!', 'Halkaları tut! (halka)', 'gear/rings']),
   TwW('right', ["That's right!", 'Bu doğru! (doğru)', '', '✅'], ['Turn right!', 'Sağa dön! (sağ)', 'move/right']),
-  TwW('turn', ["It's your turn.", 'Sıra sende. (sıra)', 'class/hands'], ['Turn around!', 'Arkanı dön! (dön)', 'move/turn']),
+  TwW('turn', ["It's your turn.", 'Sıra sende. (sıra)', '', '🙋'], ['Turn around!', 'Arkanı dön! (dönmek)', 'move/turn']),
   TwW('point', ['One point for you!', 'Sana bir puan! (puan)', '', '⭐'], ['Point to the board.', 'Tahtayı göster. (göster)', 'class/board']),
 ]
 export const TT = {
-  twins: L('Twin words look the same. Look carefully!', 'İkiz kelimeler birbirine çok benziyor. Harflere dikkatle bak!'),
+  twins: L('Twin words look the same. Look carefully!', 'İkiz kelimeler birbirine çok benziyor. Renkli harflere dikkatle bak!'),
   magnifier: L('Use the magnifier. Which word is right?', 'Büyüteci kullan. Boşluğa hangi kelime gelir?'),
-  me: L('I, me, my, mine. Look and listen.', 'I, me, my, mine: hepsi “ben” ile ilgili ama farklı yerlerde kullanılır.'),
-  meGame: L('I, me, my or mine?', 'I mi, me mi, my mi, mine mı? Kurala bak.'),
-  two: L('One word, two meanings! Listen and find the picture.', 'Bir kelime, iki anlam! Cümleyi dinle, doğru resmi bul.'),
+  me: L('I, me, my, mine. Look and listen.', `${E('I, me, my, mine')}: hepsi ben demek ama her biri farklı yerde kullanılır.`),
+  meGame: L('I, me, my or mine?', 'Hangisi doğru? Kartlardaki kuralları hatırla.'),
+  two: L('One word, two meanings! What does it mean here?', 'Bir kelime, iki anlam! Bu cümlede renkli kelime ne demek?'),
 }
 
 // ------------------------------------------------------------------ 6 Dear Diary
@@ -484,17 +544,17 @@ export const DIARY_INTRO = A('Dear Diary,', 'Sevgili Günlük,')
 export const DIARY_END = A('Good night!', 'İyi geceler!')
 export const DIARY_PAGES: DiaryLine[][] = [
   [
-    D('d1', 'Today is', 'Tuesday', '.', ['Tuesday', 'Thursday'], 'Bugün salı.', '', '📅 Tuesday'),
+    D('d1', 'Today is', 'Tuesday', '.', ['Tuesday', 'Thursday'], 'Bugün salı.', '', '📅 Salı'),
     D('f1', 'I am', 'happy', '.', ['happy', 'tired', 'hungry'], 'Mutluyum.', 'alya/happy'),
-    D('l1', 'My favourite lesson is', 'English', '.', ['English', 'Maths', 'Turkish'], 'En sevdiğim ders İngilizce.', '', '🔤'),
+    D('l1', 'My favourite lesson is', 'English', '.', ['English', 'Maths', 'Turkish'], 'En sevdiğim ders İngilizce.', 'subject/english', '🔤'),
     D('g1', "For lunch, I've got a sandwich and", 'an apple', '.', ['an apple', 'a apple', 'and apple'], 'Öğle yemeğinde bir sandviçim ve bir elmam var.', 'alya/got'),
     D('n1', "I haven't got", 'cake', '.', ['cake', 'pizza'], 'Pastam yok.', 'food/cake', '🚫'),
     D('a1', 'After school, I play', 'tennis', '.', ['tennis', 'volleyball'], 'Okuldan sonra tenis oynarım.', 'after/tennis', '🎾'),
   ],
   [
-    D('d2', 'Today is', 'Thursday', '.', ['Tuesday', 'Thursday'], 'Bugün perşembe.', '', '📅 Thursday'),
+    D('d2', 'Today is', 'Thursday', '.', ['Tuesday', 'Thursday'], 'Bugün perşembe.', '', '📅 Perşembe'),
     D('f2', 'I am', 'tired', '.', ['happy', 'tired', 'angry'], 'Yorgunum.', 'alya/tired'),
-    D('l2', 'We have', 'Maths', 'and Life Studies.', ['Maths', 'English', 'Turkish'], 'Matematik ve hayat bilgisi dersimiz var.', '', '🧮'),
+    D('l2', 'We have', 'Maths', 'and Life Studies.', ['Maths', 'English', 'Turkish'], 'Matematik ve hayat bilgisi dersimiz var.', 'subject/maths', '🧮'),
     D('g2', "For lunch, I've got", 'pizza', 'and peas.', ['pizza', 'chicken', 'cake'], 'Öğle yemeğinde pizzam ve bezelyem var.', 'food/pizza'),
     D('h2', 'My friend Mia', 'has', 'a banana.', ['has', 'have'], 'Arkadaşım Mia’nın bir muzu var.', 'friend/mia-banana'),
     D('a2', 'After school, I play', 'volleyball', '.', ['tennis', 'volleyball'], 'Okuldan sonra voleybol oynarım.', 'after/volleyball', '🏐'),

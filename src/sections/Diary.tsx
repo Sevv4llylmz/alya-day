@@ -73,7 +73,7 @@ function DiaryPage({ page, onDone }: { page: DiaryLine[]; onDone: () => void }) 
             <>
               <div className="diary-pic">
                 <Pic k={d.pic} cls="big-pic" icon={d.icon} />
-                {d.pic && d.icon && d.icon.length <= 2 && <span className="diary-badge">{d.icon}</span>}
+                {d.icon === '🚫' && <span className="diary-badge">{d.icon}</span>}
               </div>
               <div className="caption">
                 <span className="q-text">

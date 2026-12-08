@@ -1,4 +1,4 @@
-import { BOOK_TASKS, COMMANDS, DAYS, GT, NEXT_Q, ST, SUBJECTS, TALK, TIMETABLE, nextIs } from '../content'
+import { BOOK_TASKS, COMMANDS, DAYS, GT, NEXT_Q, SCHOOL_DAYS, ST, SUBJECTS, TALK, TIMETABLE, nextIs } from '../content'
 import { Deck } from '../components/Deck'
 import { Quiz, Solved, type Round } from '../components/Quiz'
 import { pick, shuffle } from '../components/ui'
@@ -10,7 +10,7 @@ import type { StepDef } from './Section'
 const subj = (id: string) => SUBJECTS.find((s) => s.id === id)!
 
 /** a little timetable on the board: the day, the first lesson (done) and a "?" for the next one */
-function Timetable({ day, first }: { day: string; first: string }) {
+function Timetable({ day, first, next }: { day: string; first: string; next: string }) {
   return (
     <div className="timetable">
       <div className="tt-day">{day}</div>
@@ -21,6 +21,8 @@ function Timetable({ day, first }: { day: string; first: string }) {
       </div>
       <div className="tt-row next">
         <span>2</span>
+        {/* the picture of the next lesson is the clue; its name is the question */}
+        <Pic k={'subject/' + next} cls="tt-icon big" icon={subj(next).icon} />
         <b>?</b>
       </div>
     </div>
@@ -38,14 +40,14 @@ const doRounds = (): Round[] =>
   }))
 
 const timetableRounds = (): Round[] =>
-  shuffle(DAYS)
+  shuffle(SCHOOL_DAYS)
     .slice(0, 4)
     .map((d) => {
       const [a, b] = TIMETABLE[d.w]
       return {
         key: 'tt-' + d.w,
         ask: { voice: 'en', text: NEXT_Q.en },
-        visual: <Timetable day={d.w} first={a} />,
+        visual: <Timetable day={d.w} first={a} next={b} />,
         caption: <span className="q-text">{NEXT_Q.en}</span>,
         captionDone: <Solved tr={nextIs[b].tr}>{nextIs[b].en}</Solved>,
         options: SUBJECTS.filter((s) => s.id !== a).map((s) => ({ id: s.id, body: <span className="opt-text">{s.icon} {s.w}</span>, tr: s.tr })),
@@ -75,8 +77,14 @@ function friendRounds(): Round[] {
   })
   const which: Round[] = TALK.map((t) => ({
     key: 'which-' + t.id,
+    ask: { voice: 'en', text: t.scene.en },
     visual: <Pic k={t.pic} />,
-    caption: <span className="q-text">What do you say? · Ne dersin?</span>,
+    caption: (
+      <span className="q-text scene-q">
+        {t.scene.en}
+        <small>{t.scene.tr}</small>
+      </span>
+    ),
     captionDone: <Solved tr={t.q.tr}>{t.q.en}</Solved>,
     options: TALK.map((x) => ({ id: x.id, body: <span className="opt-text small">{x.q.en}</span> })),
     answer: t.id,

@@ -7,11 +7,12 @@ import { Foot } from './ui'
 export interface FlipCard {
   key: string
   front: ReactNode
-  back: ReactNode
+  /** no back: an info card that does not turn (English and Turkish on one face) */
+  back?: ReactNode
   /** spoken when the front shows */
   say: { voice: Voice; text: string }[]
   /** spoken when the card turns to the back (Turkish) */
-  sayBack: { voice: Voice; text: string }[]
+  sayBack?: { voice: Voice; text: string }[]
 }
 async function sayAll(list: { voice: Voice; text: string }[]) {
   for (const s of list) if (!(await play(s.voice, s.text))) return
@@ -33,36 +34,44 @@ export function Deck({ cards, onDone, wide = false }: { cards: FlipCard[]; onDon
     return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i])
+  const info = !c.back
   const flip = () => {
+    if (info) return void sayAll(c.say)
     const f = !flipped
     setFlipped(f)
-    sayAll(f ? c.sayBack : c.say)
+    sayAll(f ? c.sayBack! : c.say)
   }
   const all = seen.size >= cards.length
   return (
     <>
       <div className="body deck-body">
         <div className="flip-box">
-          <button className={'flip' + (flipped ? ' is-flipped' : '') + (wide ? ' wide' : '')} onClick={flip} data-testid="flash">
-            <span className="face front">
-              {c.front}
-              <span className="hint">
-                <RotateCcw size={18} /> Türkçesi için dokun
+          {info ? (
+            <button className={'flip info' + (wide ? ' wide' : '')} onClick={flip} data-testid="flash">
+              <span className="face front">{c.front}</span>
+            </button>
+          ) : (
+            <button className={'flip' + (flipped ? ' is-flipped' : '') + (wide ? ' wide' : '')} onClick={flip} data-testid="flash">
+              <span className="face front">
+                {c.front}
+                <span className="hint">
+                  <RotateCcw size={18} /> Türkçesi için dokun
+                </span>
               </span>
-            </span>
-            <span className="face back">
-              {c.back}
-              <span className="hint">
-                <RotateCcw size={18} /> İngilizcesi için dokun
+              <span className="face back">
+                {c.back}
+                <span className="hint">
+                  <RotateCcw size={18} /> İngilizcesi için dokun
+                </span>
               </span>
-            </span>
-          </button>
+            </button>
+          )}
         </div>
         <div className="card-nav">
           <button className="btn btn-cream round" aria-label="Previous card" disabled={i === 0} onClick={() => setI(i - 1)}>
             <ArrowLeft size={30} />
           </button>
-          <button className="btn btn-sun nav-listen" aria-label="Listen" onClick={() => sayAll(flipped ? c.sayBack : c.say)}>
+          <button className="btn btn-sun nav-listen" aria-label="Listen" onClick={() => sayAll(flipped && c.sayBack ? c.sayBack : c.say)}>
             <Volume2 size={28} />
           </button>
           <span className="counter">

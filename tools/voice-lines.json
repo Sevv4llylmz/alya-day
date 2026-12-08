@@ -89,7 +89,15 @@
  },
  {
   "voice": "tr",
-  "text": "Kelimeyi dinle ve kutulara yaz. Sonra Check düğmesine bas ve doğrusuyla karşılaştır."
+  "text": "Kelimeyi dinle ve kutulara yaz. Sonra"
+ },
+ {
+  "voice": "en",
+  "text": "Check"
+ },
+ {
+  "voice": "tr",
+  "text": "düğmesine bas ve doğrusuyla karşılaştır."
  },
  {
   "voice": "en",
@@ -97,7 +105,11 @@
  },
  {
   "voice": "tr",
-  "text": "Cümleyi dinle. Eksik kelimeyi kutulara yaz, sonra Check düğmesine bas."
+  "text": "Cümleyi dinle. Eksik kelimeyi kutulara yaz, sonra"
+ },
+ {
+  "voice": "tr",
+  "text": "düğmesine bas."
  },
  {
   "voice": "en",
@@ -256,6 +268,34 @@
   "text": "peynir"
  },
  {
+  "voice": "en",
+  "text": "want"
+ },
+ {
+  "voice": "slow",
+  "text": "want"
+ },
+ {
+  "voice": "tr",
+  "text": "istemek"
+ },
+ {
+  "voice": "alya",
+  "text": "I want pizza."
+ },
+ {
+  "voice": "tr",
+  "text": "Pizza istiyorum."
+ },
+ {
+  "voice": "alya",
+  "text": "I don't want peas."
+ },
+ {
+  "voice": "tr",
+  "text": "Bezelye istemiyorum."
+ },
+ {
   "voice": "alya",
   "text": "I've got a cheese sandwich and an apple."
  },
@@ -380,20 +420,20 @@
   "text": "Muzum yok."
  },
  {
-  "voice": "en",
-  "text": "I've got means: I have it."
+  "voice": "tr",
+  "text": "bende var"
  },
  {
   "voice": "tr",
-  "text": "I’ve got: bende var, sahibim demek."
+  "text": "bende yok"
  },
  {
-  "voice": "en",
-  "text": "I haven't got means: I don't have it."
+  "voice": "alya",
+  "text": "I've got"
  },
  {
-  "voice": "tr",
-  "text": "I haven’t got: bende yok demek."
+  "voice": "alya",
+  "text": "I haven't got"
  },
  {
   "voice": "en",
@@ -469,11 +509,67 @@
  },
  {
   "voice": "en",
-  "text": "I, you, we, they have. He, she, it has."
+  "text": "I have."
  },
  {
   "voice": "tr",
-  "text": "I, you, we, they ile have. He, she, it ile has. Tıpkı is gibi: he is, he has!"
+  "text": "ben"
+ },
+ {
+  "voice": "en",
+  "text": "You have."
+ },
+ {
+  "voice": "tr",
+  "text": "sen, siz"
+ },
+ {
+  "voice": "en",
+  "text": "We have."
+ },
+ {
+  "voice": "tr",
+  "text": "biz"
+ },
+ {
+  "voice": "en",
+  "text": "They have."
+ },
+ {
+  "voice": "tr",
+  "text": "onlar"
+ },
+ {
+  "voice": "en",
+  "text": "He has."
+ },
+ {
+  "voice": "tr",
+  "text": "o (erkek)"
+ },
+ {
+  "voice": "en",
+  "text": "She has."
+ },
+ {
+  "voice": "tr",
+  "text": "o (kız)"
+ },
+ {
+  "voice": "en",
+  "text": "It has."
+ },
+ {
+  "voice": "tr",
+  "text": "o (eşya, hayvan)"
+ },
+ {
+  "voice": "en",
+  "text": "he is, he has"
+ },
+ {
+  "voice": "tr",
+  "text": "is alan kelimeler has alır"
  },
  {
   "voice": "en",
@@ -505,23 +601,59 @@
  },
  {
   "voice": "tr",
-  "text": "Tepsiye bak. I’ve got: bende var. I haven’t got: bende yok."
+  "text": "Tepsiye bak."
+ },
+ {
+  "voice": "en",
+  "text": "I've got"
+ },
+ {
+  "voice": "tr",
+  "text": "bende var."
+ },
+ {
+  "voice": "en",
+  "text": "I haven't got"
+ },
+ {
+  "voice": "tr",
+  "text": "bende yok."
  },
  {
   "voice": "en",
   "text": "I have, she has. Look and choose!"
  },
  {
+  "voice": "en",
+  "text": "have"
+ },
+ {
   "voice": "tr",
-  "text": "Have mi has mı? He, she, it ile has. Diğerleri ile have."
+  "text": "mi"
  },
  {
   "voice": "en",
-  "text": "Look at the friends. Have or has?"
+  "text": "has"
  },
  {
   "voice": "tr",
-  "text": "Arkadaşlara bak. Kimde ne var? Have ve has nerede kullanılıyor?"
+  "text": "mı? Tabloyu hatırla ve seç."
+ },
+ {
+  "voice": "en",
+  "text": "Look at the chart. Have or has?"
+ },
+ {
+  "voice": "tr",
+  "text": "Tabloya bak. Hangi kelimeden sonra"
+ },
+ {
+  "voice": "tr",
+  "text": "hangisinden sonra"
+ },
+ {
+  "voice": "tr",
+  "text": "geliyor?"
  },
  {
   "voice": "en",
@@ -856,10 +988,6 @@
   "text": "What have you got?"
  },
  {
-  "voice": "en",
-  "text": "have"
- },
- {
   "voice": "slow",
   "text": "have"
  },
@@ -893,7 +1021,7 @@
  },
  {
   "voice": "tr",
-  "text": "Buzdolabına bak. Have we got any…? = Hiç … var mı?"
+  "text": "Buzdolabını aç. İçinde ne var, ne yok? Dinle ve oku."
  },
  {
   "voice": "en",
@@ -901,7 +1029,11 @@
  },
  {
   "voice": "tr",
-  "text": "Buzdolabına bak. Varsa Yes, we have. Yoksa No, we haven’t."
+  "text": "Buzdolabına bak. Varsa"
+ },
+ {
+  "voice": "tr",
+  "text": "Yoksa"
  },
  {
   "voice": "en",
@@ -1149,6 +1281,30 @@
  },
  {
   "voice": "en",
+  "text": "Saturday"
+ },
+ {
+  "voice": "slow",
+  "text": "Saturday"
+ },
+ {
+  "voice": "tr",
+  "text": "cumartesi"
+ },
+ {
+  "voice": "en",
+  "text": "Sunday"
+ },
+ {
+  "voice": "slow",
+  "text": "Sunday"
+ },
+ {
+  "voice": "tr",
+  "text": "pazar"
+ },
+ {
+  "voice": "en",
   "text": "What's the next lesson?"
  },
  {
@@ -1268,6 +1424,22 @@
   "text": "Bugün cuma."
  },
  {
+  "voice": "alya",
+  "text": "Today is Saturday."
+ },
+ {
+  "voice": "tr",
+  "text": "Bugün cumartesi."
+ },
+ {
+  "voice": "alya",
+  "text": "Today is Sunday."
+ },
+ {
+  "voice": "tr",
+  "text": "Bugün pazar."
+ },
+ {
   "voice": "en",
   "text": "Are you ill?"
  },
@@ -1293,6 +1465,14 @@
  },
  {
   "voice": "en",
+  "text": "Your friend is in bed. She has got a cold. What do you ask?"
+ },
+ {
+  "voice": "tr",
+  "text": "Arkadaşın yatakta, nezle olmuş. Ne sorarsın?"
+ },
+ {
+  "voice": "en",
   "text": "Are you better now?"
  },
  {
@@ -1313,6 +1493,14 @@
  },
  {
   "voice": "en",
+  "text": "Yesterday she was ill. Today she is at school again. What do you ask?"
+ },
+ {
+  "voice": "tr",
+  "text": "Dün hastaydı. Bugün yine okulda. Ne sorarsın?"
+ },
+ {
+  "voice": "en",
   "text": "Are you OK?"
  },
  {
@@ -1330,6 +1518,14 @@
  {
   "voice": "tr",
   "text": "Hayır, iyi değilim."
+ },
+ {
+  "voice": "en",
+  "text": "Oh no! She falls down. What do you ask?"
+ },
+ {
+  "voice": "tr",
+  "text": "Eyvah! Düştü. Ne sorarsın?"
  },
  {
   "voice": "alya",
@@ -1354,6 +1550,14 @@
  {
   "voice": "tr",
   "text": "Hayır, teşekkürler."
+ },
+ {
+  "voice": "en",
+  "text": "You have got a new game. What do you say to your friend?"
+ },
+ {
+  "voice": "tr",
+  "text": "Yeni bir oyunun var. Arkadaşına ne dersin?"
  },
  {
   "voice": "en",
@@ -1385,7 +1589,7 @@
  },
  {
   "voice": "tr",
-  "text": "Dersler ve günler. Kartlara dokun. Tuesday ve Thursday’e dikkat!"
+  "text": "Dersler ve haftanın yedi günü. Kartlara dokun. Salı ile perşembeye dikkat!"
  },
  {
   "voice": "en",
@@ -1393,7 +1597,7 @@
  },
  {
   "voice": "tr",
-  "text": "Ders programına bak. Sıradaki ders hangisi?"
+  "text": "Ders programına bak. İkinci satırdaki resim sıradaki dersi gösteriyor. Hangisi?"
  },
  {
   "voice": "en",
@@ -1414,10 +1618,6 @@
  {
   "voice": "tr",
   "text": "kim"
- },
- {
-  "voice": "tr",
-  "text": "Who kişiyi sorar. Cevap bir isimdir."
  },
  {
   "voice": "en",
@@ -1448,10 +1648,6 @@
   "text": "kimin"
  },
  {
-  "voice": "tr",
-  "text": "Whose, who’ya s eklenmiş gibi: kimin? Cevap: mine, yours, Leo’s."
- },
- {
   "voice": "en",
   "text": "Whose bag is it?"
  },
@@ -1478,10 +1674,6 @@
  {
   "voice": "tr",
   "text": "nerede"
- },
- {
-  "voice": "tr",
-  "text": "Where, here ve there: üçünde de ere var, üçü de yer!"
  },
  {
   "voice": "en",
@@ -1512,10 +1704,6 @@
   "text": "ne zaman"
  },
  {
-  "voice": "tr",
-  "text": "When zamanı sorar: sabah mı, akşam mı?"
- },
- {
   "voice": "en",
   "text": "When do you play tennis?"
  },
@@ -1542,10 +1730,6 @@
  {
   "voice": "tr",
   "text": "ne"
- },
- {
-  "voice": "tr",
-  "text": "What bir şeyi sorar. Kutunun içinde ne var?"
  },
  {
   "voice": "en",
@@ -1576,10 +1760,6 @@
   "text": "hangisi"
  },
  {
-  "voice": "tr",
-  "text": "Which seçtirir: bu mu, şu mu?"
- },
- {
   "voice": "en",
   "text": "Which one do you want?"
  },
@@ -1606,10 +1786,6 @@
  {
   "voice": "tr",
   "text": "kaç tane"
- },
- {
-  "voice": "tr",
-  "text": "How many sayı sorar: kaç tane?"
  },
  {
   "voice": "en",
@@ -1640,10 +1816,6 @@
   "text": "kaç yaşında"
  },
  {
-  "voice": "tr",
-  "text": "How old yaşı sorar."
- },
- {
   "voice": "en",
   "text": "How old are you?"
  },
@@ -1670,10 +1842,6 @@
  {
   "voice": "tr",
   "text": "nasılsın"
- },
- {
-  "voice": "tr",
-  "text": "How are you duyguyu sorar: iyi misin, mutlu musun?"
  },
  {
   "voice": "en",
@@ -1841,7 +2009,7 @@
  },
  {
   "voice": "alya",
-  "text": "Miss Lale."
+  "text": "Miss Şevval."
  },
  {
   "voice": "alya",
@@ -1940,10 +2108,6 @@
   "text": "Soruyu kur. Soru kelimesi hep en başta!"
  },
  {
-  "voice": "tr",
-  "text": "a banana, an apple: an sesli harften önce gelir. and ise ve demek: a banana and an apple."
- },
- {
   "voice": "en",
   "text": "a"
  },
@@ -1957,6 +2121,10 @@
  },
  {
   "voice": "en",
+  "text": "a banana"
+ },
+ {
+  "voice": "en",
   "text": "an"
  },
  {
@@ -1964,8 +2132,8 @@
   "text": "an"
  },
  {
-  "voice": "tr",
-  "text": "bir (a, e, i, o, u önünde)"
+  "voice": "en",
+  "text": "an apple"
  },
  {
   "voice": "en",
@@ -1980,12 +2148,24 @@
   "text": "ve"
  },
  {
-  "voice": "tr",
-  "text": "Tuesday Tu ile başlar: salı. Thursday Th ile başlar: perşembe. Haftada önce Tu, sonra Th gelir."
+  "voice": "en",
+  "text": "a banana and an apple"
  },
  {
   "voice": "tr",
-  "text": "hungry’de h var: hamburger yemek istiyorum! angry kızgın."
+  "text": "a, e, i, o, u harflerinden önce gelir."
+ },
+ {
+  "voice": "tr",
+  "text": "iki şeyi birleştirir."
+ },
+ {
+  "voice": "tr",
+  "text": "haftanın ikinci günü."
+ },
+ {
+  "voice": "tr",
+  "text": "haftanın dördüncü günü."
  },
  {
   "voice": "en",
@@ -2013,7 +2193,7 @@
  },
  {
   "voice": "tr",
-  "text": "thirsty’de s var: su içmek istiyorum! thirty otuz sayısı."
+  "text": "kelimesinin başında h harfi var."
  },
  {
   "voice": "en",
@@ -2041,7 +2221,7 @@
  },
  {
   "voice": "tr",
-  "text": "kitchen k ile başlar: mutfak. chicken ch ile başlar: tavuk. Tavuk mutfakta pişer!"
+  "text": "kelimesinde fazladan s harfi var."
  },
  {
   "voice": "en",
@@ -2057,7 +2237,7 @@
  },
  {
   "voice": "tr",
-  "text": "four dört, for için. forty kırk: forty’de u yok!"
+  "text": "İki kelimede de aynı harfler var, yerleri farklı."
  },
  {
   "voice": "en",
@@ -2085,6 +2265,10 @@
  },
  {
   "voice": "en",
+  "text": "for you"
+ },
+ {
+  "voice": "en",
   "text": "forty"
  },
  {
@@ -2097,7 +2281,7 @@
  },
  {
   "voice": "tr",
-  "text": "two iki, too de-da (Me too!), to bir yere doğru."
+  "text": "kelimesinde u harfi yok."
  },
  {
   "voice": "en",
@@ -2125,6 +2309,10 @@
  },
  {
   "voice": "en",
+  "text": "Me too!"
+ },
+ {
+  "voice": "en",
   "text": "to"
  },
  {
@@ -2133,11 +2321,15 @@
  },
  {
   "voice": "tr",
-  "text": "-e, -a"
+  "text": "bir yere doğru"
+ },
+ {
+  "voice": "en",
+  "text": "to the gym"
  },
  {
   "voice": "tr",
-  "text": "Yakında this ve these. Uzakta that ve those. Tek ise this, that; çok ise these, those."
+  "text": "Üçü de aynı okunur, anlamları farklı."
  },
  {
   "voice": "en",
@@ -2186,6 +2378,14 @@
  {
   "voice": "tr",
   "text": "şunlar"
+ },
+ {
+  "voice": "tr",
+  "text": "Yakındaki şeyler: bu, bunlar."
+ },
+ {
+  "voice": "tr",
+  "text": "Uzaktaki şeyler: şu, şunlar."
  },
  {
   "voice": "en",
@@ -2257,7 +2457,7 @@
  },
  {
   "voice": "tr",
-  "text": "I cümlenin başında, işi yapan benim: I am Alya."
+  "text": "Cümlenin başında durur. İşi yapan benim."
  },
  {
   "voice": "alya",
@@ -2273,7 +2473,11 @@
  },
  {
   "voice": "tr",
-  "text": "me bana, beni demek: Look at me! Bana bak!"
+  "text": "beni, bana"
+ },
+ {
+  "voice": "tr",
+  "text": "Bir işten sonra gelir: bak, dinle, ver."
  },
  {
   "voice": "alya",
@@ -2289,7 +2493,11 @@
  },
  {
   "voice": "tr",
-  "text": "my yanında bir eşya ister: my bag, my glasses."
+  "text": "benim"
+ },
+ {
+  "voice": "tr",
+  "text": "Hemen yanında bir eşya olur."
  },
  {
   "voice": "alya",
@@ -2305,7 +2513,11 @@
  },
  {
   "voice": "tr",
-  "text": "mine yalnız durur, yanında eşya yok: It’s mine!"
+  "text": "benimki"
+ },
+ {
+  "voice": "tr",
+  "text": "Tek başına durur. Yanında eşya olmaz."
  },
  {
   "voice": "alya",
@@ -2317,7 +2529,7 @@
  },
  {
   "voice": "tr",
-  "text": "you sen: You are my friend."
+  "text": "Sana ya da size konuşurken."
  },
  {
   "voice": "alya",
@@ -2333,7 +2545,7 @@
  },
  {
   "voice": "tr",
-  "text": "your yanında bir eşya ister: your bag."
+  "text": "senin"
  },
  {
   "voice": "alya",
@@ -2349,7 +2561,7 @@
  },
  {
   "voice": "tr",
-  "text": "yours yalnız durur: It’s yours!"
+  "text": "seninki"
  },
  {
   "voice": "alya",
@@ -2396,12 +2608,16 @@
   "text": "Thank you!"
  },
  {
+  "voice": "tr",
+  "text": "sen"
+ },
+ {
   "voice": "en",
   "text": "You are my friend."
  },
  {
   "voice": "tr",
-  "text": "Sen benim arkadaşımsın. (sen)"
+  "text": "siz"
  },
  {
   "voice": "en",
@@ -2409,7 +2625,11 @@
  },
  {
   "voice": "tr",
-  "text": "Siz benim arkadaşlarımsınız. (siz)"
+  "text": "Siz benim arkadaşlarımsınız."
+ },
+ {
+  "voice": "tr",
+  "text": "portakal"
  },
  {
   "voice": "en",
@@ -2417,7 +2637,11 @@
  },
  {
   "voice": "tr",
-  "text": "Bir portakalım var. (portakal)"
+  "text": "Bir portakalım var."
+ },
+ {
+  "voice": "tr",
+  "text": "turuncu"
  },
  {
   "voice": "en",
@@ -2425,7 +2649,11 @@
  },
  {
   "voice": "tr",
-  "text": "Top turuncu. (turuncu)"
+  "text": "Top turuncu."
+ },
+ {
+  "voice": "tr",
+  "text": "gözlük"
  },
  {
   "voice": "en",
@@ -2433,7 +2661,11 @@
  },
  {
   "voice": "tr",
-  "text": "Gözlüğüm pembe. (gözlük)"
+  "text": "Gözlüğüm pembe."
+ },
+ {
+  "voice": "tr",
+  "text": "bardak"
  },
  {
   "voice": "en",
@@ -2441,7 +2673,11 @@
  },
  {
   "voice": "tr",
-  "text": "İki bardak lütfen. (bardak)"
+  "text": "İki bardak lütfen."
+ },
+ {
+  "voice": "tr",
+  "text": "yüzük"
  },
  {
   "voice": "en",
@@ -2449,7 +2685,11 @@
  },
  {
   "voice": "tr",
-  "text": "Yüzüğüme bak! (yüzük)"
+  "text": "Yüzüğüme bak!"
+ },
+ {
+  "voice": "tr",
+  "text": "halka"
  },
  {
   "voice": "en",
@@ -2457,7 +2697,11 @@
  },
  {
   "voice": "tr",
-  "text": "Halkaları tut! (halka)"
+  "text": "Halkaları tut!"
+ },
+ {
+  "voice": "tr",
+  "text": "doğru"
  },
  {
   "voice": "en",
@@ -2465,7 +2709,11 @@
  },
  {
   "voice": "tr",
-  "text": "Bu doğru! (doğru)"
+  "text": "Bu doğru!"
+ },
+ {
+  "voice": "tr",
+  "text": "sağ"
  },
  {
   "voice": "en",
@@ -2473,7 +2721,11 @@
  },
  {
   "voice": "tr",
-  "text": "Sağa dön! (sağ)"
+  "text": "Sağa dön!"
+ },
+ {
+  "voice": "tr",
+  "text": "sıra"
  },
  {
   "voice": "en",
@@ -2481,7 +2733,11 @@
  },
  {
   "voice": "tr",
-  "text": "Sıra sende. (sıra)"
+  "text": "Sıra sende."
+ },
+ {
+  "voice": "tr",
+  "text": "dönmek"
  },
  {
   "voice": "en",
@@ -2489,11 +2745,19 @@
  },
  {
   "voice": "tr",
-  "text": "Arkanı dön! (dön)"
+  "text": "Arkanı dön!"
  },
  {
   "voice": "tr",
-  "text": "Sana bir puan! (puan)"
+  "text": "puan"
+ },
+ {
+  "voice": "tr",
+  "text": "Sana bir puan!"
+ },
+ {
+  "voice": "tr",
+  "text": "göster"
  },
  {
   "voice": "en",
@@ -2501,7 +2765,7 @@
  },
  {
   "voice": "tr",
-  "text": "Tahtayı göster. (göster)"
+  "text": "Tahtayı göster."
  },
  {
   "voice": "en",
@@ -2509,7 +2773,7 @@
  },
  {
   "voice": "tr",
-  "text": "İkiz kelimeler birbirine çok benziyor. Harflere dikkatle bak!"
+  "text": "İkiz kelimeler birbirine çok benziyor. Renkli harflere dikkatle bak!"
  },
  {
   "voice": "en",
@@ -2524,8 +2788,12 @@
   "text": "I, me, my, mine. Look and listen."
  },
  {
+  "voice": "en",
+  "text": "I, me, my, mine"
+ },
+ {
   "voice": "tr",
-  "text": "I, me, my, mine: hepsi “ben” ile ilgili ama farklı yerlerde kullanılır."
+  "text": "hepsi ben demek ama her biri farklı yerde kullanılır."
  },
  {
   "voice": "en",
@@ -2533,15 +2801,15 @@
  },
  {
   "voice": "tr",
-  "text": "I mi, me mi, my mi, mine mı? Kurala bak."
+  "text": "Hangisi doğru? Kartlardaki kuralları hatırla."
  },
  {
   "voice": "en",
-  "text": "One word, two meanings! Listen and find the picture."
+  "text": "One word, two meanings! What does it mean here?"
  },
  {
   "voice": "tr",
-  "text": "Bir kelime, iki anlam! Cümleyi dinle, doğru resmi bul."
+  "text": "Bir kelime, iki anlam! Bu cümlede renkli kelime ne demek?"
  },
  {
   "voice": "alya",
@@ -2736,10 +3004,6 @@
   "text": "Zıpla!"
  },
  {
-  "voice": "tr",
-  "text": "Arkanı dön!"
- },
- {
   "voice": "en",
   "text": "Touch your toes!"
  },
@@ -2762,10 +3026,6 @@
  {
   "voice": "tr",
   "text": "Kollar yukarı!"
- },
- {
-  "voice": "tr",
-  "text": "Sağa dön!"
  },
  {
   "voice": "en",

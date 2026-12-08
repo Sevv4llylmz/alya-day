@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { ArrowRight, Map as MapIcon, RotateCcw, Volume2, VolumeX } from 'lucide-react'
-import { onPlaying, play, stop, type keyOf } from '../audio'
+import { ArrowRight, Map as MapIcon, Music, RotateCcw, Volume2, VolumeX } from 'lucide-react'
+import { isMusicOn, onMusic, onPlaying, play, stop, toggleMusic, type keyOf } from '../audio'
 import type { Line, Voice } from '../content'
 
 export const img = (k: string) => `${import.meta.env.BASE_URL}assets/${k}.webp`
@@ -105,12 +105,26 @@ export function Header({ line, back, n, title, pose = 'teacher/talk' }: { line: 
           <button className="btn btn-sun round spk" aria-label="Listen again" onClick={() => play('en', line.en)}>
             <Volume2 size={30} />
           </button>
-          <button className="btn btn-cream mute" aria-label="Stop the voice" title="Sesi durdur" onClick={() => stop()}>
-            <VolumeX size={22} />
-          </button>
+          <span className="mini-row">
+            <button className="btn btn-cream mute" aria-label="Stop the voice" title="Sesi durdur" onClick={() => stop()}>
+              <VolumeX size={22} />
+            </button>
+            <MusicButton />
+          </span>
         </div>
       </div>
     </header>
+  )
+}
+
+/** the soft background tune: on / off (remembered) */
+export function MusicButton() {
+  const [on, setOn] = useState(isMusicOn())
+  useEffect(() => onMusic(setOn), [])
+  return (
+    <button className={'btn btn-cream mute music' + (on ? '' : ' off')} aria-label="Music" title={on ? 'Müziği kapat' : 'Müziği aç'} onClick={toggleMusic}>
+      <Music size={20} />
+    </button>
   )
 }
 

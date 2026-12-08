@@ -22,15 +22,27 @@ VOICES = {
 }
 
 
+def too_short(voice, text, path):
+    """the voice service sometimes cuts a clip off ("Stand on one leg!" came back as "Stand on")"""
+    sec = path.stat().st_size / 6000  # 48 kbit/s mp3
+    need = 0.25 + 0.042 * len(text) * (1.6 if voice in ("slow", "alyaslow") else 1)
+    return sec < need
+
+
 async def gen(sem, voice, text, path):
     async with sem:
         name, rate = VOICES[voice]
-        for attempt in range(4):
+        for attempt in range(6):
             try:
-                await edge_tts.Communicate(text, name, rate=rate).save(str(path))
+                # after two short tries, end the sentence with a full stop: the service cuts "!" lines more often
+                say = text if attempt < 2 else text.rstrip("!") + "."
+                await edge_tts.Communicate(say, name, rate=rate).save(str(path))
+                if too_short(voice, text, path) and attempt < 5:
+                    await asyncio.sleep(1)
+                    continue
                 return True
             except Exception as e:
-                if attempt == 3:
+                if attempt == 5:
                     print("FAILED", voice, text, e, file=sys.stderr)
                     return False
                 await asyncio.sleep(1.5)
@@ -46,7 +58,7 @@ async def main():
         fn = f"{v}_{hashlib.sha1(f'{v}|{t}'.encode()).hexdigest()[:12]}.mp3"
         manifest[f"{v}|{t}"] = fn
         p = OUT / fn
-        if not p.exists() or p.stat().st_size < 800:
+        if not p.exists() or p.stat().st_size < 800 or too_short(v, t, p):
             jobs.append(gen(sem, v, t, p))
     print(f"{len(lines)} lines, {len(jobs)} to record")
     res = await asyncio.gather(*jobs)

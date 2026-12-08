@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, Star } from 'lucide-react'
 import { SECTIONS, T, type SectionId } from './content'
-import { loadAll, sfx, stop } from './audio'
+import { loadAll, sfx, startMusic, stop } from './audio'
 import { Bg, Header, img, usePortrait, useSaved, bgUrl } from './components/ui'
 import { Section, type StepDef } from './sections/Section'
 import { cafeSteps } from './sections/Cafe'
@@ -77,6 +77,7 @@ function Start({ onReady }: { onReady: () => void }) {
               onClick={async () => {
                 setP(0)
                 await loadAll((d, t) => setP(Math.round((d / t) * 100)))
+                startMusic()
                 onReady()
               }}
             >

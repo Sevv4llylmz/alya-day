@@ -28,10 +28,15 @@ const cards = () =>
         </span>
       </>
     ),
+    // the back is only the translation of the front: the word, the question, the answer
     back: (
       <>
-        <span className="big-tr">{q.tr}</span>
-        <span className="card-sentence tr-s">{q.hook}</span>
+        <span className="big-tr">{q.tr[0].toLocaleUpperCase('tr') + q.tr.slice(1)}?</span>
+        <span className="card-sentence tr-s">
+          {q.q.tr}
+          <br />
+          <i>{q.a.tr}</i>
+        </span>
       </>
     ),
     say: [
@@ -41,7 +46,8 @@ const cards = () =>
     ],
     sayBack: [
       { voice: 'tr' as const, text: q.tr },
-      { voice: 'tr' as const, text: q.hook },
+      { voice: 'tr' as const, text: q.q.tr },
+      { voice: 'tr' as const, text: q.a.tr },
     ],
   }))
 
